@@ -37,7 +37,16 @@
 
 "All pages" = ALL of these.
 
-`/kvintro/` is the Kan Vatan pitch deck, static files, replaced wholesale from a zip when updated.
+`/kvintro/` is the Kan Vatan pitch deck (static files). See `kvintro/CHANGELOG.md`.
+
+**kvintro gotchas (2026-12-08):**
+- **Never replace the folder wholesale from a zip any more.** It now holds a phone version (`v/`, `m/`, `w/`, `cover-up.jpg`, `og.jpg`) and a hand-extended `index.html` that a delivery zip does not contain.
+- Build tools live outside the repo in `~/websites/tools/kvintro/` (Netlify publishes everything in the repo). `build.sh MASTERS_DIR SITE/kvintro WORK_DIR` rebuilds all clips, stills and phone audio. `masters/` there is the untouched delivered deck: always build from masters, never from the repo's re-encoded `seg/`.
+- Changing line text or timing means editing `PAGES` in both the live `index.html` and `masters/index.html`, then rebuilding. A page whose line count or timing changes also needs its camera and cast-card entries checked in `upright.py`.
+- Preview framing without a full render: `upright spec.json OUTDIR preview N`.
+- iPhone Safari ignores `audio.volume`: all levels go through Web Audio gain nodes. On phones the clips are silent and effects play from `v/sNN.m4a`.
+- Only touch screens with a short side of 500px or less count as phones; a narrow desktop window gets the laptop layout.
+- `python3 -m http.server` has no Range support (video seeking misbehaves). Starting a custom local server raised a macOS pop-up; answering Playwright requests from disk with `context.route` works without one.
 
 **HR standalone pages retired (2026-09-10):** `hr.html`, `hr-deep.html`, `hr-slideshow.html`, `hr-trailer.html`, `hr-watch.html` are gone — HR now lives entirely at hrthefilm.com. `_redirects` already 301s every one of their old routes (`/hr`, `/hr/deep`, `/hr/characters`, `/hr-short`, `/hr-trailer`, etc.) to the matching hrthefilm.com page, so old links/bookmarks still work. The Work dropdown's Human Resource link points straight at `https://hrthefilm.com` (external, `target="_blank"`) on every remaining page, skipping the redirect hop — same pattern index.html always used.
 

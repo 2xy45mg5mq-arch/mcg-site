@@ -37,6 +37,8 @@
 
 "All pages" = ALL of these.
 
+`/kvintro/` is the Kan Vatan pitch deck, static files, replaced wholesale from a zip when updated.
+
 **HR standalone pages retired (2026-09-10):** `hr.html`, `hr-deep.html`, `hr-slideshow.html`, `hr-trailer.html`, `hr-watch.html` are gone — HR now lives entirely at hrthefilm.com. `_redirects` already 301s every one of their old routes (`/hr`, `/hr/deep`, `/hr/characters`, `/hr-short`, `/hr-trailer`, etc.) to the matching hrthefilm.com page, so old links/bookmarks still work. The Work dropdown's Human Resource link points straight at `https://hrthefilm.com` (external, `target="_blank"`) on every remaining page, skipping the redirect hop — same pattern index.html always used.
 
 ---

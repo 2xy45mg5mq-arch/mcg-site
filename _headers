@@ -33,3 +33,9 @@
 
 /kvs1.html
   X-Robots-Tag: noindex, nofollow, noarchive
+
+/kvintro
+  X-Robots-Tag: noindex, nofollow, noarchive
+
+/kvintro/*
+  X-Robots-Tag: noindex, nofollow, noarchive

@@ -15,11 +15,12 @@
 <meta name="twitter:description" content="Created by Max Coyne-Green">
 <meta name="twitter:image" content="https://coyne-green.com/kvintro/og.jpg">
 <meta name="description" content="Created by Max Coyne-Green">
+
 <script>
 // phones held upright get the upright deck
 (function(){var q=matchMedia('(orientation: portrait) and (max-width: 820px)');function go(){if(q.matches&&!/[?&]wide/.test(location.search))location.replace('m.html'+location.hash);}go();q.addEventListener&&q.addEventListener('change',go);})();
 </script>
-<meta name="claude:search" content="Kan Vatan (Blood at the Roots) interactive pitch deck: an animated engraved map of Hatay and Syria tells a Turkish-American TV pilot page by page. Each click plays the page's animation while its lines of story appear one beat at a time and stay on screen. Opening sizzle, title page, then the pilot. Also known as a pitch bible, story map or animated slideshow.">
+<meta name="claude:search" content="Kan Vatan (Blood at the Roots) interactive pitch deck: an animated engraved map of Hatay and Syria tells a Turkish-American TV pilot page by page. Each page plays its animation while its lines of story appear one beat at a time and stay on screen, then the deck moves on by itself; Back and Next step through the pages. Opening sizzle, title page, then the pilot. Also known as a pitch bible, story map or animated slideshow.">
 <style>
 /* VOICE: a dark, literary thriller told like a fable. IDEA: the story is set in type over a living map, one beat at a time.
    PICTURE: the engraved paper map, with a parchment panel holding the words. COLOUR: paper, ink, olive green (the land, the people),
@@ -36,10 +37,11 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--ui);font:15px/1.4 KVCaslon,Georgia,serif;display:flex;flex-direction:column;overflow:hidden;user-select:none}
-.stage{flex:1;display:grid;place-items:center;padding:clamp(6px,2vw,26px);cursor:pointer;position:relative;min-height:0}
-.frame{width:min(100%,calc((100vh - 92px)*16/9));aspect-ratio:16/9;position:relative;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.55);container-type:inline-size;overflow:hidden}
-.frame video{position:absolute;inset:0;width:100%;height:100%;display:none}
+.stage{flex:1;display:grid;place-items:center;padding:clamp(6px,1.6vw,22px);position:relative;min-height:0}
+.frame{width:min(100%,calc((100vh - 2*clamp(6px,1.6vw,22px))*16/9));aspect-ratio:16/9;position:relative;background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.55);container-type:inline-size;overflow:hidden}
+.frame video{position:absolute;inset:0;width:100%;height:100%;display:none;opacity:0}
 .frame video.on{display:block}
+.frame video.vis{opacity:1}
 .panel{position:absolute;inset:0 auto 0 0;width:40%;background:linear-gradient(90deg,rgba(239,235,227,.95) 0%,rgba(239,235,227,.93) 76%,rgba(239,235,227,0) 100%);opacity:0;transition:opacity .5s;pointer-events:none}
 .panel.on{opacity:1}
 .words{position:absolute;inset:0;pointer-events:none;color:var(--ink);font-family:KVGaramond,Georgia,serif;font-weight:500;font-feature-settings:'liga','kern','onum'}
@@ -57,7 +59,7 @@ body{margin:0;background:var(--bg);color:var(--ui);font:15px/1.4 KVCaslon,Georgi
 .cine .ln.on .w{opacity:1;transform:none;filter:none}
 .cine .ln.past{opacity:0;transition:opacity .3s ease}
 .ln.coda{margin-top:1.3em}
-.nexthint{position:absolute;right:2.2%;bottom:3.2%;font:500 1.35cqw KVGaramond,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(239,235,227,.9);border:1px solid rgba(29,28,32,.25);border-radius:999px;padding:.75em 1.4em .6em;opacity:0;transition:opacity .6s;pointer-events:none}
+.nexthint{display:none;position:absolute;right:2.2%;bottom:3.2%;font:500 1.35cqw KVGaramond,Georgia,serif;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);background:rgba(239,235,227,.9);border:1px solid rgba(29,28,32,.25);border-radius:999px;padding:.75em 1.4em .6em;opacity:0;transition:opacity .6s;pointer-events:none}
 .nexthint.on{opacity:1;animation:hover 2.4s ease-in-out infinite}
 @keyframes hover{0%,100%{transform:translateY(0)}50%{transform:translateY(-.35em)}}
 .instant .ln{transition:none!important}
@@ -74,6 +76,9 @@ strong{font-weight:700;letter-spacing:.01em}
 @keyframes slam{from{transform:scale(2.4);opacity:0}to{transform:none;opacity:1}}
 @keyframes shake{0%,100%{transform:none}20%{transform:translate(-.06em,.03em)}40%{transform:translate(.06em,-.03em)}60%{transform:translate(-.04em,.02em)}80%{transform:translate(.03em,0)}}
 .reveal{font-size:1.18em}
+.ln.forged{font-size:1.5em;letter-spacing:.01em;margin-top:.7em}
+.words .ln{transition:opacity .7s ease,transform .7s ease,filter .7s ease}
+.forging .col .ln.on:not(.forged){opacity:.32}
 /* chapter headings */
 .season{position:absolute;left:0;right:0;bottom:0;height:30%;display:grid;place-items:center;text-align:center;background:linear-gradient(180deg,rgba(239,235,227,0) 0%,rgba(239,235,227,.9) 38%,rgba(239,235,227,.96) 100%)}
 .season .ln{margin:0;font-size:3.6cqw;letter-spacing:.24em;padding-left:.24em;text-transform:uppercase;line-height:1;border-top:.06cqw solid var(--ink);border-bottom:.06cqw solid var(--ink);padding-top:.36em;padding-bottom:.26em}
@@ -81,7 +86,8 @@ strong{font-weight:700;letter-spacing:.01em}
 .dip.go{animation:dip 1.6s ease-out both}
 @keyframes dip{0%{opacity:1}35%{opacity:1}100%{opacity:0}}
 .begin{position:absolute;inset:0;background:var(--paper) url(cover.jpg) center/cover no-repeat;transition:opacity .9s ease;cursor:pointer}
-.begin span{position:absolute;left:50%;top:90%;transform:translate(-50%,-50%);font:1.2cqw KVElite;letter-spacing:.26em;text-transform:uppercase;color:#ece7dc;background:var(--land);padding:1em 2em .85em;border-radius:999px;box-shadow:0 .3em 1em rgba(0,0,0,.18);animation:hover 2.4s ease-in-out infinite;white-space:nowrap}
+.begin span{position:absolute;left:50%;top:88%;transform:translate(-50%,-50%);font:1.2cqw KVElite;letter-spacing:.26em;text-transform:uppercase;color:#ece7dc;background:var(--land);padding:1em 2em .85em;border-radius:999px;box-shadow:0 .3em 1em rgba(0,0,0,.18);animation:hoverx 2.4s ease-in-out infinite;white-space:nowrap}
+.begin small{position:absolute;left:0;right:0;top:94%;text-align:center;font:italic 400 1.15cqw KVGaramond,Georgia,serif;color:rgba(29,28,32,.7)}
 .begin.off{opacity:0;pointer-events:none}
 /* heading page */
 .head{position:absolute;left:4.4%;top:34%;width:32%}
@@ -104,6 +110,11 @@ strong{font-weight:700;letter-spacing:.01em}
 .t4{top:81.6%;font-family:KVElite;font-size:1.3cqw;letter-spacing:.3em;text-transform:uppercase}
 .t5{top:84.4%;font-size:2.3cqw;letter-spacing:.06em}
 .end .t1{top:3%;font-size:6cqw}
+.end .tE{top:86%}
+.ask{position:absolute;left:50%;top:94%;transform:translate(-50%,-50%);font:500 1.15cqw KVGaramond,Georgia,serif;letter-spacing:.2em;text-transform:uppercase;color:#ece7dc;background:var(--land);border-radius:999px;padding:.7em 1.8em .58em;text-decoration:none;opacity:0;transition:opacity .8s;pointer-events:none;white-space:nowrap}
+.ask.on{opacity:1;pointer-events:auto}
+.ask:hover{background:#243c21}
+.ask:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .end .t2{top:15%;font-size:1.8cqw}
 .tE{top:92%;font-size:1.7cqw;letter-spacing:.08em}
 .tE span{font-family:KVElite;font-size:.6em;letter-spacing:.3em;text-transform:uppercase;margin-right:.7em}
@@ -113,7 +124,17 @@ strong{font-weight:700;letter-spacing:.01em}
 .explore:hover{background:var(--land);color:#ece7dc}
 .explore:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ln{transition:none;filter:none;transform:none}.ln.on .slam{animation:none}}
-.rail{display:flex;align-items:center;gap:12px;padding:8px max(14px,3vw) 14px;flex-wrap:wrap}
+.ctl{position:absolute;bottom:2.6%;font:500 1.05cqw KVGaramond,Georgia,serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ink);background:rgba(239,235,227,.88);border:1px solid rgba(29,28,32,.28);border-radius:999px;padding:.62em 1.3em .5em;cursor:pointer;z-index:5;min-height:32px;transition:background .2s,color .2s,opacity .4s}
+.ctl:hover{background:var(--ink);color:var(--paper)}
+.ctl:focus-visible{outline:2px solid var(--land);outline-offset:3px}
+.ctl[disabled]{opacity:0;pointer-events:none}
+#prev{left:1.8%}#next{right:1.8%}
+.bar{position:absolute;left:0;right:0;bottom:0;height:.45%;min-height:3px;display:flex;gap:2px;z-index:5}
+.bar i{flex:1;background:rgba(29,28,32,.16);cursor:pointer;position:relative;overflow:hidden}
+.bar i b{position:absolute;inset:0;width:var(--p,0%);background:var(--land);transition:width .4s}
+.bar i.done b{width:100%}
+.stage.pre .ctl,.stage.pre .bar{opacity:0;pointer-events:none}
+.rail{display:none}
 .rail button{font:inherit;color:var(--ui);background:transparent;border:1px solid #3c3d36;border-radius:999px;min-height:44px;min-width:44px;padding:0 16px;cursor:pointer}
 .rail button:hover{border-color:var(--acc)}
 .rail button:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
@@ -121,199 +142,162 @@ strong{font-weight:700;letter-spacing:.01em}
 .bar{flex:1;display:flex;gap:3px;min-width:120px}
 .bar i{flex:1;height:4px;border-radius:2px;background:#33352e;cursor:pointer}
 .bar i.done{background:#5f7646}.bar i.cur{background:linear-gradient(90deg,var(--acc) var(--p,0%),#4a523f var(--p,0%));transition:--p .4s}
-/* sideways phones only: same look, slimmer controls so the picture and type are as large as they can be */
-@media (orientation:landscape) and (pointer:coarse) and (max-height:520px){
-body{height:100vh;height:100dvh}
-.stage{padding:4px}
-.frame{width:min(100%,calc((100vh - 48px)*16/9));width:min(100%,calc((100dvh - 48px)*16/9))}
-.rail{padding:0 14px 4px;gap:8px;flex-wrap:nowrap}
-.rail button{min-height:36px;min-width:36px;padding:0 12px}
-.explore,.explore.on{left:auto;right:2.5%;top:auto;bottom:4%;transform:none;animation:none;min-height:30px;font-size:max(9px,1.15cqw);padding:0 12px;white-space:nowrap}
-}
 </style>
 </head><body>
-<div class="stage" id="stage"><div class="frame" id="frame">
+<div class="stage pre" id="stage"><div class="frame" id="frame">
   <div class="panel" id="panel"></div>
   <div class="words" id="words"></div>
   <div class="nexthint" id="nexthint">Next &rarr;</div>
   <div class="dip" id="dip"></div>
-  <div class="begin" id="begin"><span>Click to begin</span></div>
+  <div class="begin" id="begin"><span>Click to begin</span><small>Best with sound</small></div>
   <button class="explore" id="explore">Explore the pilot</button>
-</div></div>
-<div class="rail">
-  <button id="prev" aria-label="Previous page">←</button>
-  <button id="next" aria-label="Next page">→</button>
-  <span class="count" id="count"></span>
+  <a class="ask" id="ask" href="mailto:mcoynegreen@gmail.com?subject=Kan%20Vatan%20%E2%80%94%20script%20request">Request the script</a>
+  <button class="ctl" id="prev" aria-label="Previous page">&larr;&ensp;Back</button>
+  <button class="ctl" id="next" aria-label="Next page">Next&ensp;&rarr;</button>
   <div class="bar" id="bar"></div>
-  <button id="replay" aria-label="Replay this page">Replay</button>
-  <button id="music" aria-pressed="true">Sound on</button>
-</div>
+</div></div>
 <audio id="aud" src="build.mp3" loop preload="auto"></audio>
 <audio id="aud2" src="climax.mp3" loop preload="auto"></audio>
 <script>
 {
-const PAGES = [{"kind": "open", "v": "seg/p00.mp4", "lines": [{"c": "", "h": "Deep in the ancient cradle of civilizations...", "t": 1.33}, {"c": "", "h": "...the <span class=\"nm\">Yilmaz</span> family has grown olive trees for seven generations.", "t": 7.27}, {"c": "", "h": "Now, disease is spreading across the border.", "t": 12.93}, {"c": "", "h": "And foreign wolves have their eyes on the land.", "t": 17.53}, {"c": "", "h": "But the greatest threat lies within.", "t": 22.8}], "auto": true}, {"kind": "title", "v": "seg/p01.mp4", "lines": [{"c": "", "h": "KAN VATAN", "t": 0.33}, {"c": "", "h": "<b>Blood</b> at the Roots", "t": 1.5}, {"c": "", "h": "A Turkish-American Dizi", "t": 3.17}, {"c": "", "h": "Created by", "t": 4.33}, {"c": "", "h": "Max Coyne-Green", "t": 4.83}], "btn": 5.83, "brk": true}, {"kind": "head", "v": "seg/p02.mp4", "lines": [{"c": "", "h": "HATAY PROVINCE", "t": 3.5}, {"c": "", "h": "<span class=\"stamp\">2013</span>", "t": 4.9}], "auto": true}, {"kind": "page", "v": "seg/p03.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Sezen Yilmaz</span> discovers blight in her family's ancient olive grove.", "t": 1.5}, {"c": "", "h": "But her father, <span class=\"nm\">Davut</span>, refuses to listen.", "t": 4.63}, {"c": "", "h": "When Terrasource, an American agribusiness, offers to let them test a secret new cure, <span class=\"nm\">Sezen</span> is eager to take the deal.", "t": 7.67}]}, {"kind": "page", "v": "seg/p04.mp4", "lines": [{"c": "", "h": "Her brother, <span class=\"nm\">Kaan</span>, a hedge fund trader in New York, says Terrasource can't be trusted.", "t": 3.33}, {"c": "", "h": "And tells his father not to sign any contract.", "t": 8.37}, {"c": "", "h": "But really, he just doesn't want anything that connects his family to the company. Because he plans to use his knowledge of Terrasource's miracle product to make an illicit investment.", "t": 10.8}]}, {"kind": "page", "v": "seg/p05.mp4", "lines": [{"c": "", "h": "Still, <span class=\"nm\">Sezen</span> is desperate to save their trees.", "t": 2.67}, {"c": "", "h": "So she forges <span class=\"nm\">Davut</span>'s signature.", "t": 4.9}, {"c": "", "h": "And begins grafting the company's scion wood into the grove.", "t": 6.5}]}, {"kind": "page", "v": "seg/p06.mp4", "lines": [{"c": "", "h": "Across the border, Syria's civil war is descending into hell.", "t": 3.0}, {"c": "", "h": "After Assad starts gassing villages, the CIA launches Operation <span class=\"nw\">Timber Sycamore</span> to secretly arm rebel groups.", "t": 6.13}, {"c": "", "h": "They send a deniable asset, <span class=\"nm\">Abe</span>, into Syria to meet <span class=\"nm\">Brando</span> — an American fixer who lives with his maid, <span class=\"nm\">Leyla</span>.", "t": 11.03}], "brk": true}, {"kind": "page", "v": "seg/p07.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Abe</span> and <span class=\"nm\">Brando</span> drive the weapons to a compound in the desert...", "t": 1.0}, {"c": "", "h": "...where <span class=\"nm\">Abe</span> discovers the rebels are Jihadists. And openly trafficking Alawite “infidels” taken from regime territory.", "t": 4.53}, {"c": "", "h": "Excited to see an American, a young Rebel photographs <span class=\"nm\">Abe</span>.", "t": 8.9}, {"c": "", "h": "<span class=\"nm\">Abe</span> attacks him, but is quickly subdued by other fighters.", "t": 11.57}]}, {"kind": "page", "v": "seg/p08.mp4", "lines": [{"c": "", "h": "As <span class=\"nm\">Brando</span> negotiates for <span class=\"nm\">Abe</span>'s release, <span class=\"nm\">Abe</span> learns his true value to the operation: a burnable asset in case things go bad.", "t": 0.83}, {"c": "", "h": "And things have gone bad.", "t": 6.3}, {"c": "", "h": "<span class=\"nm\">Abe</span>'s photo is spreading across Syria.", "t": 7.9}, {"c": "", "h": "Everyone wants a piece of the American spy.", "t": 9.7}, {"c": "", "h": "And the CIA can't admit he exists, let alone save him.", "t": 11.93}]}, {"kind": "page", "v": "seg/p09.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Leyla</span> warns <span class=\"nm\">Abe</span> that <span class=\"nm\">Brando</span> plans to sell him as a hostage.", "t": 0.83}, {"c": "", "h": "In exchange, she demands <span class=\"nm\">Abe</span> free her from <span class=\"nm\">Brando</span>...", "t": 3.9}, {"c": "", "h": "...revealing she was captured by the Jihadists and given to <span class=\"nm\">Brando</span> as a gift.", "t": 6.33}, {"c": "", "h": "But before they can get out, <span class=\"nm\">Brando</span> catches them.", "t": 10.3}, {"c": "", "h": "<span class=\"nm\">Leyla</span> stabs him in the neck with a sharp branch. And they escape.", "t": 12.73}]}, {"kind": "page", "v": "seg/p10.mp4", "lines": [{"c": "", "h": "In New York, <span class=\"nm\">Kaan</span>'s boss learns about the family's Terrasource contract and accuses him of insider trading.", "t": 3.33}, {"c": "", "h": "<span class=\"nm\">Kaan</span> loses his job and his visa, and heads home to Hatay.", "t": 8.8}, {"c": "", "h": "On the way, he calls <span class=\"nm\">Davut</span> and learns his father never signed anything.", "t": 12.33}, {"c": "", "h": "<span class=\"nm\">Sezen</span> forged his name.", "t": 15.6}]}, {"kind": "page", "v": "seg/p11.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Davut</span> storms into the grove...", "t": 2.67}, {"c": "", "h": "...and starts chopping down the grafted trees.", "t": 4.27}, {"c": "", "h": "<span class=\"nm\">Sezen</span> tries to stop him.", "t": 6.77}, {"c": "", "h": "In the struggle, she pulls him down.", "t": 8.37}, {"c": "", "h": "His head <span class=\"slam\">CRACKS</span> against a tree.", "t": 10.4}, {"c": "", "h": "<span class=\"nm\">Musa</span>, hiding nearby, watches <span class=\"nm\">Davut</span>'s blood seep into the earth.", "t": 12.67}]}, {"kind": "page", "v": "seg/p12.mp4", "lines": [{"c": "", "h": "Back in Syria, <span class=\"nm\">Abe</span> owes <span class=\"nm\">Leyla</span> his life.", "t": 1.5}, {"c": "", "h": "She demands he takes her over to the border to an olive grove in Hatay...", "t": 3.73}, {"c": "", "h": "...to find her younger brother.", "t": 7.43}, {"c": "", "h": "<span class=\"nm\">Musa</span>.", "t": 9.03}]}, {"kind": "season", "v": "seg/p13.mp4", "lines": [{"c": "", "h": "Setting up the series", "t": 2.33}], "brk": true}, {"kind": "page", "v": "seg/p14.mp4", "lines": [{"c": "", "h": "Posing as a Syrian refugee with <span class=\"nm\">Leyla</span>, <span class=\"nm\">Abe</span> takes work for the harvest.", "t": 1.5}, {"c": "", "h": "<span class=\"nm\">Kaan</span> doubts the stranger's story...", "t": 4.77}, {"c": "", "h": "...but soon finds a use for his desperation and brutality.", "t": 6.37}, {"c": "", "h": "Meanwhile, <span class=\"nm\">Sezen</span> tries to bury the truth of <span class=\"nm\">Davut</span>'s death...", "t": 9.03}, {"c": "", "h": "...and keep the trees alive.", "t": 11.7}]}, {"kind": "page", "v": "seg/p15.mp4", "lines": [{"c": "", "h": "As everyone converges on the farm, their enemies are not far behind.", "t": 3.5}, {"c": "", "h": "Below ground and above.", "t": 6.57}, {"c": "", "h": "The disease is still killing the trees.", "t": 7.97}, {"c": "", "h": "The CIA is hunting <span class=\"nm\">Abe</span>.", "t": 10.0}, {"c": "", "h": "And Terrasource is coming for the land.", "t": 11.6}, {"c": "coda", "h": "Can <span class=\"nm\">Sezen</span> keep them all together and save the trees before harvest?", "t": 14.63}]}, {"kind": "end", "v": "seg/p16.mp4", "lines": [{"c": "", "h": "KAN VATAN", "t": 10.0}, {"c": "", "h": "<b>Blood</b> at the Roots", "t": 11.17}, {"c": "", "h": "<span>Created by</span>Max Coyne-Green", "t": 12.67}]}];
+const PAGES = [{"kind": "open", "v": "seg/p00.mp4", "lines": [{"c": "", "h": "Deep in the ancient cradle of civilizations...", "t": 1.33}, {"c": "", "h": "...the <span class=\"nm\">Yilmaz</span> family has grown olive trees for seven generations.", "t": 7.27}, {"c": "", "h": "Now, disease is spreading across the border.", "t": 12.93}, {"c": "", "h": "And foreign wolves have their eyes on the land.", "t": 17.53}, {"c": "", "h": "But the greatest threat lies within.", "t": 22.8}], "hold": 2040, "auto": true}, {"kind": "title", "v": "seg/p01.mp4", "lines": [{"c": "", "h": "KAN VATAN", "t": 0.33}, {"c": "", "h": "<b>Blood</b> at the Roots", "t": 1.5}, {"c": "", "h": "A Turkish-American Dizi", "t": 3.17}, {"c": "", "h": "Created by", "t": 4.33}, {"c": "", "h": "Max Coyne-Green", "t": 4.83}], "hold": 1680, "btn": 5.83, "brk": true}, {"kind": "head", "v": "seg/p02.mp4", "lines": [{"c": "", "h": "HATAY PROVINCE", "t": 3.5}, {"c": "", "h": "<span class=\"stamp\">2013</span>", "t": 4.9}], "hold": 1590, "auto": true}, {"kind": "page", "v": "seg/p03.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Sezen Yilmaz</span> discovers blight in her family's ancient olive grove.", "t": 1.5}, {"c": "", "h": "But her father, <span class=\"nm\">Davut</span>, refuses to listen.", "t": 4.63}, {"c": "", "h": "Terrasource, an American agribusiness, offers a cure.", "t": 7.67}, {"c": "", "h": "<span class=\"nm\">Sezen</span> is eager to take the deal.", "t": 9.7}], "hold": 2130}, {"kind": "page", "v": "seg/p04.mp4", "lines": [{"c": "", "h": "Her brother, <span class=\"nm\">Kaan</span>, a hedge fund trader in New York, says Terrasource can't be trusted.", "t": 4.17}, {"c": "", "h": "And tells his father not to sign any contract.", "t": 9.2}, {"c": "", "h": "But really, he just doesn't want anything that connects his family to the company.", "t": 11.63}, {"c": "", "h": "Because he plans to use his knowledge of Terrasource's miracle product to make an illicit investment.", "t": 15.13}], "hold": 2940}, {"kind": "page", "v": "seg/p05.mp4", "lines": [{"c": "", "h": "Still, <span class=\"nm\">Sezen</span> is desperate to save their trees.", "t": 2.67}, {"c": "", "h": "So she forges <span class=\"nm\">Davut</span>'s signature.", "t": 4.9}, {"c": "", "h": "And begins grafting the company's scion wood into the grove.", "t": 6.5}], "hold": 2400}, {"kind": "page", "v": "seg/p06.mp4", "lines": [{"c": "", "h": "Across the border, Syria's civil war is descending into hell.", "t": 3.0}, {"c": "", "h": "After Assad starts gassing villages, the CIA launches Operation <span class=\"nw\">Timber Sycamore</span> to secretly arm rebel groups.", "t": 6.13}, {"c": "", "h": "They send a deniable asset, <span class=\"nm\">Abe</span>, into Syria to meet <span class=\"nm\">Brando</span> — an American fixer who lives with his maid, <span class=\"nm\">Leyla</span>.", "t": 11.03}], "hold": 3390, "brk": true}, {"kind": "page", "v": "seg/p07.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Abe</span> and <span class=\"nm\">Brando</span> drive the weapons to a compound in the desert...", "t": 1.0}, {"c": "", "h": "...where <span class=\"nm\">Abe</span> discovers the rebels are Jihadists. And openly trafficking Alawite “infidels” taken from regime territory.", "t": 4.53}, {"c": "", "h": "Excited to see an American, a young Rebel photographs <span class=\"nm\">Abe</span>.", "t": 8.9}, {"c": "", "h": "<span class=\"nm\">Abe</span> attacks him, but is quickly subdued by other fighters.", "t": 11.57}], "hold": 2400}, {"kind": "page", "v": "seg/p08.mp4", "lines": [{"c": "", "h": "As <span class=\"nm\">Brando</span> negotiates for <span class=\"nm\">Abe</span>'s release, <span class=\"nm\">Abe</span> learns his true value to the operation: a burnable asset in case things go bad.", "t": 0.83}, {"c": "", "h": "And things have gone bad.", "t": 6.3}, {"c": "", "h": "<span class=\"nm\">Abe</span>'s photo is spreading across Syria.", "t": 7.9}, {"c": "", "h": "Everyone wants a piece of the American spy.", "t": 9.7}, {"c": "", "h": "And the CIA can't admit he exists, let alone save him.", "t": 11.93}], "hold": 2490}, {"kind": "page", "v": "seg/p09.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Leyla</span> warns <span class=\"nm\">Abe</span> that <span class=\"nm\">Brando</span> plans to sell him as a hostage.", "t": 0.83}, {"c": "", "h": "In exchange, she demands <span class=\"nm\">Abe</span> free her from <span class=\"nm\">Brando</span>...", "t": 3.9}, {"c": "", "h": "...revealing she was captured by the Jihadists and given to <span class=\"nm\">Brando</span> as a gift.", "t": 6.33}, {"c": "", "h": "But before they can get out, <span class=\"nm\">Brando</span> catches them.", "t": 10.3}, {"c": "", "h": "<span class=\"nm\">Leyla</span> stabs him in the neck with a sharp branch. And they escape.", "t": 12.73}], "hold": 2670}, {"kind": "page", "v": "seg/p10.mp4", "lines": [{"c": "", "h": "In New York, <span class=\"nm\">Kaan</span>'s boss learns about the family's Terrasource contract and accuses him of insider trading.", "t": 4.17}, {"c": "", "h": "<span class=\"nm\">Kaan</span> loses his job and his visa, and heads home to Hatay.", "t": 9.63}, {"c": "", "h": "On the way, he calls <span class=\"nm\">Davut</span> and learns his father never signed anything.", "t": 13.17}, {"c": "forged", "h": "<span class=\"nm\">Sezen</span> forged his name.", "t": 16.43}], "hold": 1860}, {"kind": "page", "v": "seg/p11.mp4", "lines": [{"c": "", "h": "<span class=\"nm\">Davut</span> storms into the grove...", "t": 2.67}, {"c": "", "h": "...and starts chopping down the grafted trees.", "t": 4.27}, {"c": "", "h": "<span class=\"nm\">Sezen</span> tries to stop him.", "t": 6.77}, {"c": "", "h": "In the struggle, she pulls him down.", "t": 8.37}, {"c": "", "h": "His head <span class=\"slam\">CRACKS</span> against a tree.", "t": 10.4}, {"c": "", "h": "<span class=\"nm\">Musa</span>, hiding nearby, watches <span class=\"nm\">Davut</span>'s blood seep into the earth.", "t": 12.67}], "hold": 2400}, {"kind": "page", "v": "seg/p12.mp4", "lines": [{"c": "", "h": "Back in Syria, <span class=\"nm\">Abe</span> owes <span class=\"nm\">Leyla</span> his life.", "t": 1.5}, {"c": "", "h": "She demands he takes her over to the border to an olive grove in Hatay...", "t": 3.73}, {"c": "", "h": "...to find her younger brother.", "t": 7.43}, {"c": "", "h": "<span class=\"nm\">Musa</span>.", "t": 9.03}], "hold": 1590}, {"kind": "season", "v": "seg/p13.mp4", "lines": [{"c": "", "h": "Setting up the series", "t": 2.33}], "hold": 1860, "brk": true}, {"kind": "page", "v": "seg/p14.mp4", "lines": [{"c": "", "h": "Posing as a Syrian refugee with <span class=\"nm\">Leyla</span>, <span class=\"nm\">Abe</span> takes work for the harvest.", "t": 1.5}, {"c": "", "h": "<span class=\"nm\">Kaan</span> doubts the stranger's story...", "t": 4.77}, {"c": "", "h": "...but soon finds a use for his desperation and brutality.", "t": 6.37}, {"c": "", "h": "Meanwhile, <span class=\"nm\">Sezen</span> tries to bury the truth of <span class=\"nm\">Davut</span>'s death...", "t": 9.03}, {"c": "", "h": "...and keep the trees alive.", "t": 11.7}], "hold": 1950}, {"kind": "page", "v": "seg/p15.mp4", "lines": [{"c": "", "h": "As everyone converges on the farm, their enemies are not far behind.", "t": 3.5}, {"c": "", "h": "Below ground and above.", "t": 6.57}, {"c": "", "h": "The disease is still killing the trees.", "t": 7.97}, {"c": "", "h": "The CIA is hunting <span class=\"nm\">Abe</span>.", "t": 10.0}, {"c": "", "h": "And Terrasource is coming for the land.", "t": 11.6}, {"c": "coda", "h": "Can <span class=\"nm\">Sezen</span> keep them all together and save the trees before harvest?", "t": 14.63}], "hold": 2580}, {"kind": "end", "v": "seg/p16.mp4", "lines": [{"c": "", "h": "KAN VATAN", "t": 10.0}, {"c": "", "h": "<b>Blood</b> at the Roots", "t": 11.17}, {"c": "", "h": "<span>Created by</span>Max Coyne-Green", "t": 12.67}], "hold": 1860, "ask": 13.87}];
 const CLIMAX_AT = 15;
-const frame = document.getElementById('frame'), words = document.getElementById('words'), panel = document.getElementById('panel');
-const explore = document.getElementById('explore'), count = document.getElementById('count'), bar = document.getElementById('bar');
-const aud = document.getElementById('aud'), aud2 = document.getElementById('aud2'), mBtn = document.getElementById('music');
-let i = -1, musicOn = true, started = false, lines = [], autoT = null;
-const dip = document.getElementById('dip'), begin = document.getElementById('begin'), hint = document.getElementById('nexthint');
-function playV(v){ v.play().catch(() => { v.muted = true; v.play().catch(()=>{}); }); }
+const stage = document.getElementById('stage'), frame = document.getElementById('frame'), words = document.getElementById('words'), panel = document.getElementById('panel');
+const explore = document.getElementById('explore'), ask = document.getElementById('ask'), bar = document.getElementById('bar');
+const prevB = document.getElementById('prev'), nextB = document.getElementById('next');
+const aud = document.getElementById('aud'), aud2 = document.getElementById('aud2');
+const dip = document.getElementById('dip'), begin = document.getElementById('begin');
+let i = -1, started = false, lines = [], autoT = null, shown = null;
+function playV(v){ v.play().catch(() => { v.muted = true; v.play().catch(() => {}); }); }
 const vids = PAGES.map((p, k) => {
   const v = document.createElement('video');
-  v.src = p.v; v.muted = true; v.playsInline = true; v.preload = k < 3 ? 'auto' : 'metadata';
+  v.src = p.v; v.playsInline = true; v.preload = k < 2 ? 'auto' : 'metadata';
   v.setAttribute('aria-hidden', 'true');
   frame.insertBefore(v, panel); return v;
 });
-bar.innerHTML = PAGES.map((_, k) => '<i data-k="' + k + '" title="Page ' + (k + 1) + '"></i>').join('');
-function paint(){
-  count.textContent = (i + 1) + ' / ' + PAGES.length;
-  [...bar.children].forEach((el, k) => { el.className = k < i ? 'done' : k === i ? 'cur' : ''; });
+bar.innerHTML = PAGES.map((_, k) => '<i data-k="' + k + '" title="Page ' + (k + 1) + '"><b></b></i>').join('');
+function paintBar(frac){
+  [...bar.children].forEach((el, k) => {
+    el.classList.toggle('done', k < i);
+    el.firstChild.style.setProperty('--p', k === i ? Math.round(frac * 100) + '%' : k < i ? '100%' : '0%');
+  });
+  prevB.disabled = i <= 0; nextB.disabled = i >= PAGES.length - 1;
 }
-// keep the last two words of every line together, so no line ends on a single word
-function letters_(h){
-  let n = 0;
-  return [...h].map(c => c === ' ' ? ' ' : '<span class="ch" style="transition-delay:' + (n++ * 0.07).toFixed(2) + 's">' + c + '</span>').join('');
-}
-function words_(h){
-  // split into words outside tags; each word fades in after the one before
-  let n = 0;
-  return h.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => tag ? tag : '<span class="w" style="transition-delay:' + (n++ * 0.11).toFixed(2) + 's">' + w + '</span>');
-}
-function noWidow(h){ return h; }   // the builder already binds each line's last two words
+function letters_(h){ let n = 0; return [...h].map(c => c === ' ' ? ' ' : '<span class="ch" style="transition-delay:' + (n++ * 0.07).toFixed(2) + 's">' + c + '</span>').join(''); }
+function words_(h){ let n = 0; return h.replace(/(<[^>]+>)|([^\s<]+)/g, (m, tag, w) => tag ? tag : '<span class="w" style="transition-delay:' + (n++ * 0.11).toFixed(2) + 's">' + w + '</span>'); }
 function fit(){
   const col = words.firstElementChild; if (!col || !col.classList.contains('col')) return;
+  col.style.fontSize = '';
   let fs = parseFloat(getComputedStyle(col).fontSize), n = 0;
-  while (col.getBoundingClientRect().bottom > frame.getBoundingClientRect().bottom - frame.clientHeight * 0.06 && n++ < 12){ fs *= 0.95; col.style.fontSize = fs + 'px'; }
+  while (col.getBoundingClientRect().bottom > frame.getBoundingClientRect().bottom - frame.clientHeight * 0.12 && n++ < 14){ fs *= 0.95; col.style.fontSize = fs + 'px'; }
 }
 function setWords(p, instant){
   const cls = {open: 'cine', page: 'col', question: 'col q', head: 'head', season: 'season', title: 'title', end: 'title end'}[p.kind];
   const tcls = p.kind === 'title' ? ['t1', 't2', 't3', 't4', 't5'] : p.kind === 'end' ? ['t1', 't2', 'tE'] : [];
   words.className = 'words' + (instant ? ' instant' : '');
   words.innerHTML = '<div class="' + cls + '">' + p.lines.map((l, k) =>
-    '<p class="ln ' + (tcls[k] || '') + ' ' + (l.c || '') + '">' + (tcls[k] === 't1' ? letters_(l.h) : p.kind === 'open' ? words_(l.h) : p.kind === 'title' || p.kind === 'end' ? l.h : noWidow(l.h)) + '</p>').join('') + '</div>';
+    '<p class="ln ' + (tcls[k] || '') + ' ' + (l.c || '') + '">' + (tcls[k] === 't1' ? letters_(l.h) : p.kind === 'open' ? words_(l.h) : l.h) + '</p>').join('') + '</div>';
   words.setAttribute('aria-label', p.lines.map(l => l.h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ')).join(' '));
   lines = [...words.querySelectorAll('.ln')];
   panel.classList.toggle('on', ['page', 'question', 'head'].includes(p.kind));
-  explore.classList.remove('on'); hint.classList.remove('on');
+  explore.classList.remove('on'); ask.classList.remove('on');
   fit();
+}
+// the picture on screen only changes once the next one is actually playing, so a page turn never flashes
+function reveal(v){
+  v.classList.add('on', 'vis');
+  vids.forEach(o => { if (o !== v){ o.classList.remove('on', 'vis'); if (!o.paused) o.pause(); } });
+  shown = v;
 }
 function go(k, back){
   if (k < 0 || k >= PAGES.length) return;
   clearTimeout(autoT);
-  vids.forEach((v, j) => { if (j !== k){ v.classList.remove('on'); v.pause(); } });
   i = k; const v = vids[k], p = PAGES[k];
+  vids.forEach((o, j) => { if (j !== k && o !== shown && !o.paused) o.pause(); });
   setWords(p, back);
-  v.muted = !musicOn;
+  v.preload = 'auto';
   if (back){
-    // going back: the page is already told, so show it finished and readable
-    const show = () => { try { v.currentTime = Math.max(0, v.duration - 0.05); } catch(e){} };
-    if (v.readyState >= 1) show(); else v.addEventListener('loadedmetadata', show, {once: true});
+    // going back: the page is already told, so it shows finished and readable
+    const show = () => { const done = () => reveal(v); v.addEventListener('seeked', done, {once: true}); try { v.currentTime = Math.max(0, v.duration - 0.05); } catch(e){ done(); } };
     v.pause(); v.classList.add('on');
+    if (v.readyState >= 1) show(); else v.addEventListener('loadedmetadata', show, {once: true});
     lines.forEach(el => el.classList.add('on'));
-    if (p.kind === 'open') lines.forEach((el, k) => el.classList.toggle('past', k < lines.length - 1));
+    if (p.kind === 'open') lines.forEach((el, n) => el.classList.toggle('past', n < lines.length - 1));
     if (p.kind === 'title') explore.classList.add('on');
+    if (p.kind === 'end') ask.classList.add('on');
+    if (p.lines.some(l => l.c === 'forged')) words.classList.add('forging');
     requestAnimationFrame(() => requestAnimationFrame(() => words.classList.remove('instant')));
   } else {
     if (p.brk){ dip.classList.remove('go'); void dip.offsetWidth; dip.classList.add('go'); }
     try { v.currentTime = 0; } catch(e){}
-    v.classList.add('on'); playV(v);
+    v.classList.add('on');
+    v.addEventListener('playing', () => { if (i === k) reveal(v); }, {once: true});
+    playV(v);
   }
   for (const j of [k + 1, k + 2]) if (vids[j]) vids[j].preload = 'auto';
-  mixTo(); paint();
+  mixTo(); paintBar(back ? 1 : 0);
 }
 function tick(){
   if (i >= 0 && started){
     const p = PAGES[i], v = vids[i], t = v.ended ? 1e9 : v.currentTime;
-    p.lines.forEach((l, k) => { if (t >= l.t && lines[k]) lines[k].classList.add('on'); });
+    p.lines.forEach((l, k) => {
+      if (t >= l.t && lines[k] && !lines[k].classList.contains('on')){
+        lines[k].classList.add('on');
+        if (l.c === 'forged') words.classList.add('forging');
+      }
+    });
     if (p.kind === 'open'){ let last = -1; lines.forEach((el, k) => { if (el.classList.contains('on')) last = k; }); lines.forEach((el, k) => el.classList.toggle('past', k < last)); }
     if (p.kind === 'title' && t >= p.btn) explore.classList.add('on');
-    const done = lines.length && lines.every(el => el.classList.contains('on'));
-    const shown = lines.filter(el => el.classList.contains('on')).length;
-    const curBar = bar.children[i]; if (curBar) curBar.style.setProperty('--p', (lines.length ? Math.round(100 * shown / lines.length) : 100) + '%');
-    hint.classList.toggle('on', !!done && !['title', 'end'].includes(p.kind) && !p.auto && i < PAGES.length - 1);
+    if (p.kind === 'end' && t >= p.ask) ask.classList.add('on');
+    if (v.duration) paintBar(Math.min(1, v.currentTime / v.duration));
   }
   requestAnimationFrame(tick);
 }
+// at the end of a page the deck moves on by itself, after a moment to finish reading
 vids.forEach((v, k) => v.addEventListener('ended', () => {
   if (k !== i) return;
+  const p = PAGES[k];
   lines.forEach(el => el.classList.add('on'));
-  if (PAGES[k].auto) autoT = setTimeout(() => { if (i === k) go(k + 1); }, 350);
-  if (PAGES[k].kind === 'title') explore.classList.add('on');
+  if (p.kind === 'title'){ explore.classList.add('on'); autoT = setTimeout(() => { if (i === k) go(k + 1); }, 2600); return; }
+  if (p.kind === 'end'){ ask.classList.add('on'); return; }
+  autoT = setTimeout(() => { if (i === k) go(k + 1); }, p.auto ? 350 : p.hold);
 }));
 function start(){
-  started = true; begin.classList.add('off');
+  if (started) return;
+  started = true; begin.classList.add('off'); stage.classList.remove('pre');
   go(0);
 }
-// a click brings the next line in now (the map jumps ahead with it); once the page is told, a click turns the page
-function advance(){
-  if (!started){ start(); return; }
-  const p = PAGES[i], v = vids[i];
-  const k = lines.findIndex(el => !el.classList.contains('on'));
-  if (k >= 0 && !v.ended){
-    const t = p.lines[k].t;
-    try { v.currentTime = Math.max(v.currentTime, t + 0.02); } catch(e){}
-    if (v.paused) playV(v);
-    lines[k].classList.add('on');
-    return;
-  }
-  if (p.kind === 'title' && !explore.classList.contains('on')){ explore.classList.add('on'); return; }
-  go(Math.min(PAGES.length - 1, i + 1));
-}
-function next(){ if (!started){ start(); return; } go(Math.min(PAGES.length - 1, i + 1)); }
+function next(){ if (!started){ start(); return; } if (i < PAGES.length - 1) go(i + 1); }
 function prev(){ if (!started) return; if (i > 0) go(i - 1, true); }
-document.getElementById('stage').addEventListener('click', e => { if (e.target !== explore) advance(); });
+begin.addEventListener('click', start);
 explore.addEventListener('click', e => { e.stopPropagation(); go(i + 1); });
-document.getElementById('next').addEventListener('click', next);
-document.getElementById('prev').addEventListener('click', prev);
-document.getElementById('replay').addEventListener('click', () => { if (started) go(i); else start(); });
-bar.addEventListener('click', e => { const k = e.target.dataset.k; if (k === undefined) return; if (!started){ started = true; begin.classList.add('off'); } go(+k, +k < i); });
-// music: builds page by page; the full ensemble lands when the threats close in
+nextB.addEventListener('click', e => { e.stopPropagation(); next(); });
+prevB.addEventListener('click', e => { e.stopPropagation(); prev(); });
+bar.addEventListener('click', e => { const el = e.target.closest('i'); if (!el) return; const k = +el.dataset.k; if (!started){ started = true; begin.classList.add('off'); stage.classList.remove('pre'); } go(k, k < i); });
+// music builds page by page; the full ensemble lands when the threats close in
 let fadeT = null;
-// iPhone and iPad ignore audio.volume, so the levels go through Web Audio gain nodes
-let actx = null, gains = null;
-const levels = new Map([[aud, 1], [aud2, 1]]);
-const level = el => levels.get(el);
-function setLevel(el, v){ levels.set(el, v); if (gains) gains.get(el).gain.value = v; else el.volume = v; }
-function unlockAudio(){
-  if (actx){ if (actx.state !== 'running') actx.resume().catch(()=>{}); return; }
-  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
-  try {
-    if (navigator.audioSession) navigator.audioSession.type = 'playback';
-    actx = new AC();
-    gains = new Map([aud, aud2].map(el => { const g = actx.createGain(); actx.createMediaElementSource(el).connect(g); g.connect(actx.destination); return [el, g]; }));
-    actx.resume().catch(()=>{});
-  } catch(e){ actx = null; gains = null; }
-}
 function mixTo(){
-  if (!musicOn || !started) return;
-  unlockAudio();
+  if (!started) return;
   const up = i >= CLIMAX_AT, target = up ? aud2 : aud, other = up ? aud : aud2;
   const lvl = up ? 1 : 0.45 + 0.55 * Math.min(1, Math.max(0, i) / (CLIMAX_AT - 1));
-  if (target.paused){ if (up) target.currentTime = 0; setLevel(target, 0); target.play().catch(()=>{}); }
+  if (target.paused){ if (up) target.currentTime = 0; target.volume = 0; target.play().catch(() => {}); }
   clearInterval(fadeT);
   fadeT = setInterval(() => {
     let done = true;
     const d = up ? 0.12 : 0.04;
-    if (Math.abs(level(target) - lvl) > 0.02){ setLevel(target, Math.max(0, Math.min(1, level(target) + Math.sign(lvl - level(target)) * d))); done = false; }
-    if (!other.paused){ setLevel(other, Math.max(0, level(other) - 0.05)); if (level(other) <= 0.01) other.pause(); else done = false; }
+    if (Math.abs(target.volume - lvl) > 0.02){ target.volume = Math.max(0, Math.min(1, target.volume + Math.sign(lvl - target.volume) * d)); done = false; }
+    if (!other.paused){ other.volume = Math.max(0, other.volume - 0.05); if (other.volume <= 0.01) other.pause(); else done = false; }
     if (done) clearInterval(fadeT);
   }, 60);
 }
-mBtn.addEventListener('click', e => {
-  e.stopPropagation();
-  musicOn = !musicOn; mBtn.setAttribute('aria-pressed', musicOn); mBtn.textContent = musicOn ? 'Sound on' : 'Sound off';
-  vids.forEach(v => v.muted = !musicOn);
-  if (musicOn) mixTo(); else { aud.pause(); aud2.pause(); }
-});
 addEventListener('keydown', e => {
-  if (e.key === ' ' ){ e.preventDefault(); advance(); }
-  else if (e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); advance(); }
+  if (!started && (e.key === ' ' || e.key === 'Enter' || e.key === 'ArrowRight')){ e.preventDefault(); start(); return; }
+  if (e.key === ' ' || e.key === 'ArrowRight' || e.key === 'PageDown'){ e.preventDefault(); next(); }
   else if (e.key === 'ArrowLeft' || e.key === 'PageUp'){ e.preventDefault(); prev(); }
 });
-// first frame waits for a click; nothing plays on its own
-setWords(PAGES[0]); i = 0; paint(); vids[0].classList.add('on'); vids[0].preload = 'auto';
+addEventListener('resize', fit);
+// the first frame waits for a click; nothing plays on its own
+setWords(PAGES[0]); i = 0; paintBar(0); vids[0].classList.add('on', 'vis'); shown = vids[0];
 requestAnimationFrame(tick);
 }
 </script>

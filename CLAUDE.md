@@ -23,7 +23,7 @@
 |-----|------|-------|
 | `/` | index.html | Homepage |
 | `/topfloor` | topfloor.html | Top Floor pitch |
-| `/kanvatan` | kanvatan.html | Kan Vatan pitch |
+| `/kanvatan` | kanvatan.html | Kan Vatan pitch. Rebuilt 2026-12-09 to match the /kvintro deck: paper/ink/olive palette, Libre Caslon Text + Special Elite (Google Fonts) alongside Bebas nav and EB Garamond body. 'Explore the Story' plays /kvintro/ full screen in an iframe overlay that loads on click; it closes on ×, Escape, browser back, or a {kv:'close'} postMessage from the deck. Approved copy: Kan Vatan project doc claude/Kan_Vatan_Website_Copy_2026-12-09_v1.md. |
 | `/about` | about.html | Career timeline |
 | `/tfgame` | tfgame.html | Top Floor game (hidden) |
 | `/meatspace` | meatspace.html | Meatspace |
@@ -90,9 +90,9 @@ When editing ANY page, verify these patterns match across all pages:
 
 **Type roles (added 2026-09-10):** Bebas Neue — name, nav links, eyebrows, captions, buttons/CTAs. EB Garamond roman — body text, loglines, bio, contact links, footer; italic reserved for taglines only. Project-page section headings (Story/Tone & Influences/Production Considerations/Context/etc.) — Garamond, uppercase, gold, matching across topfloor.html and kanvatan.html. Cinzel is used only for the Top Floor title itself — don't spread it elsewhere.
 
-**Fonts:** Bebas Neue (headings), EB Garamond (body). No exceptions except tfgame.html game UI.
+**Fonts:** Bebas Neue (headings), EB Garamond (body). No exceptions except tfgame.html game UI. /kanvatan exception: Libre Caslon Text and Special Elite (from the deck). The gold Garamond project section-heading rule (Type roles) no longer applies to kanvatan.html.
 
-**Colors:** Base #0a0d10, gold #b8a472, text #e4e4e4, muted #6b7a88, border #1a1f28. Page-specific: turkiye #c47a5a, artci #8B7355, altindamarlari #B8860B, losingreality #2A7B9B.
+**Colors:** Base #0a0d10, gold #b8a472, text #e4e4e4, muted #6b7a88, border #1a1f28. /kanvatan exception: palette paper #e2dfd7, ink #1d1c20, olive #304e2c, red #a3201b; nav and footer in ink on paper on this page only. Page-specific: turkiye #c47a5a, artci #8B7355, altindamarlari #B8860B, losingreality #2A7B9B.
 
 ---
 
@@ -132,7 +132,7 @@ No heading, logline, tagline, or hero text may wrap to leave 1–2 orphan words 
 - TF "Contained. Commercial. Castable.": REMOVED (stats grid kept)
 - TF four-act still (`tf_4acts_full.webp`) and the old poster/hairline Final CTA section: REMOVED (2026-09-10) — replaced by a plain bordered "Request the Script" / "Play the Story" button pair
 - TF tower logline (the three `.pyramid-line-1/2/3` lines in the hero) is `white-space:nowrap` with a `min()`-clamped fluid font-size — it must never wrap at any width; if the copy changes, the divisor constants in the `calc()` formula need recalibrating to the new character count, not just the base rem sizes
-- Kan Vatan character portraits are intentionally rotated one step from their filenames (2026-09-10): `kv_abe.webp` displays as Sezen, `kv_sezen.webp` displays as Kaan, `kv_kaan.webp` displays as Abe. Alt text and card order (Sezen, Kaan, Abe) stayed put — only the `src` attributes moved. Don't "fix" this by matching filenames back to their own card.
+- Kan Vatan character portraits are intentionally rotated one step from their filenames (2026-09-10): `kv_abe.webp` displays as Sezen, `kv_sezen.webp` displays as Kaan, `kv_kaan.webp` displays as Abe. Alt text and card order (Sezen, Kaan, Abe) stayed put — only the `src` attributes moved. Don't "fix" this by matching filenames back to their own card. (2026-12-09: no longer used on /kanvatan; the page now uses the deck's engraved portraits kv_stamp_*.webp. The rotated files remain in images/.)
 
 ---
 
@@ -165,6 +165,7 @@ Port 8878, threaded Python server. For local preview only. No start script exist
 ## GOTCHAS / LESSONS
 
 - **No shared JS/CSS on this site.** Every page is a fully self-contained file — inline `<style>` and `<script>` only, no shared includes. A few pages independently copy-paste a mobile-nav-dropdown click listener, but it's per-page, not global, and doesn't exist on pages without that nav. Don't assume a "global" behavior affects a new page without checking that page's own `<script>` tags (or lack thereof). turkiye.html additionally has its own full `#mobileMenu` overlay (separate from the desktop Work dropdown) that duplicates every nav link — when the desktop dropdown changes, check this overlay too, it's easy to miss (the 2026-09-10 refresh initially missed adding Kan Vatan here).
+- **kanvatan.html depends on /kvintro/ being served at that path; a deck redelivery must keep index.html and m.html there.**
 - **This section IS "LESSONS."** If a future prompt cites a dated "LESSONS" entry, this section is the only such log in the repo — verify the claim is actually written here before treating it as established fact.
 - **Coupled breakpoints create pinch zones.** If a responsive variant-switch (e.g. showing different markup above/below a width) shares its breakpoint with another rule that also changes available width at that same width (e.g. a padding step), the width just past the shared breakpoint can be *tighter* than the width just before it — because both changes land at once. Give content-switch breakpoints their own value, comfortably clear of any spacing/padding breakpoint, and verify the exact boundary pixels empirically (not just round test widths).
 - **`clamp()` font-size + a `max-width` container can re-wrap a fitted headline at wide viewports.** If a title's font-size keeps scaling with `vw` past the point where its container hits its own `max-width` cap, the available width freezes while the font keeps growing — so a headline that fits at a mid-range viewport can wrap again at 768px/1440px. Check wide breakpoints too, not just mobile, when a heading depends on `clamp()`.

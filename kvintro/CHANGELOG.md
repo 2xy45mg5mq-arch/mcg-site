@@ -21,6 +21,7 @@
 - Link preview: `og.jpg`.
 
 ### Fixes made after delivery (fold these into the next build, or a fresh copy will undo them)
+- 2026-12-09, `m.html` (after v17): "Tap to begin" is `<span id="start" role="button" tabindex="0">`; before the deck starts only Enter or Space start it (previously any key did, so Tab started the deck). The stage behind the cover has `inert` until the deck starts, then the cover gets `inert` and focus moves to the first visible control (the ✕). Back/Next arrows sit `max(16px, env(safe-area-inset-*))` from the sides (were 6px); they stay 48×48.
 - `m.html`: picture anchored to the top of the screen (on shorter phones the cast cards were cropped off or sat under the progress bars); "HATAY PROVINCE" and "SETTING UP THE SERIES" no longer split.
 - `index.html`: music levels go through Web Audio (on iPhone both tracks played at once from the climax on); sideways phones get a slimmer control bar, a larger picture, and "Explore the pilot" in the corner instead of over the credit.
 - 2026-12-09, `index.html` and `m.html`: end page has a "More on Kan Vatan" link (`id="more"`, `class="more"`; `m.html` already uses `id="back"` for its Back button). It closes the overlay when embedded on /kanvatan (posts `{kv:'close'}` to the parent), otherwise goes to /kanvatan. Escape closes the overlay when embedded (`index.html`). Both end-page pills have a tap target of at least 44px; in `m.html` they stack and the "Created by" credit moves up on short phones. Fold into the next build.

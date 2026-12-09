@@ -75,7 +75,8 @@
     .index a{font-family:'Special Elite','Courier New',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:6px 0;flex:none}
     .index a:hover,.index a.cur{color:var(--ink)}
     .index a.cur{border-bottom:1px solid var(--ink)}
-    @media(max-width:600px){.index{justify-content:flex-start;top:53px}}
+    @media(max-width:600px){.index{justify-content:space-between;gap:10px;top:53px;padding-left:16px;padding-right:16px}.index a{letter-spacing:.1em;font-size:.68rem}}
+    @media(max-width:360px){.index{gap:6px;padding-left:12px;padding-right:12px}.index a{letter-spacing:.05em;font-size:.64rem}}
 
     /* --- SHARED --- */
     .wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
@@ -438,7 +439,7 @@
       lastFocus = e.currentTarget; y = window.scrollY;
       frame = document.createElement('iframe');
       frame.src = DECK; frame.title = 'Kan Vatan: the story';
-      frame.allow = 'autoplay; fullscreen'; frame.setAttribute('allowfullscreen', '');
+      frame.allow = 'autoplay; fullscreen';
       ov.appendChild(frame); ov.hidden = false;
       document.body.classList.add('locked'); loop.pause();
       requestAnimationFrame(() => { ov.classList.add('open'); frame.focus(); });

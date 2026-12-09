@@ -79,20 +79,20 @@ body{font-family:KVGaramond,Georgia,serif;color:var(--ink);user-select:none;-web
 .nav{position:absolute;bottom:calc(env(safe-area-inset-bottom) + 6px);z-index:6;width:48px;height:48px;padding:0;border:0;background:none;color:var(--ink);opacity:.42;font:400 34px/48px KVGaramond,Georgia,serif;text-align:center;transition:opacity .4s}
 .exit{position:absolute;right:calc(env(safe-area-inset-right) + 8px);top:calc(env(safe-area-inset-top) + 16px);width:44px;height:44px;padding:12px;z-index:6;color:var(--ink);background:rgba(239,235,227,.78);border:1px solid rgba(29,28,32,.22);border-radius:50%;box-sizing:border-box;display:block}
 .nav[disabled]{opacity:0;pointer-events:none}
-#back{left:calc(env(safe-area-inset-left) + 6px)}
-#next{right:calc(env(safe-area-inset-right) + 6px)}
+#back{left:max(16px, env(safe-area-inset-left))}
+#next{right:max(16px, env(safe-area-inset-right))}
 .dip{position:absolute;inset:0;background:#0f0f0c;opacity:0;pointer-events:none;z-index:7}
 .dip.go{animation:dip 1.5s ease-out both}
 @keyframes dip{0%{opacity:1}35%{opacity:1}100%{opacity:0}}
 .cover{position:fixed;left:0;right:0;top:0;height:100vh;height:100dvh;z-index:9;background:var(--paper) url(cover_v.jpg) center/cover no-repeat;transition:opacity .8s}
 .cover.off{opacity:0;pointer-events:none}
 .cover .go{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 15%);text-align:center}
-.cover .go span{display:inline-block;font:13px KVElite;letter-spacing:.26em;text-transform:uppercase;color:#ece7dc;background:var(--land);padding:14px 28px 12px;border-radius:999px;animation:bob 2.4s ease-in-out infinite}
+.cover .go span{cursor:pointer;display:inline-block;font:13px KVElite;letter-spacing:.26em;text-transform:uppercase;color:#ece7dc;background:var(--land);padding:14px 28px 12px;border-radius:999px;animation:bob 2.4s ease-in-out infinite}
 .cover .go small{display:block;margin-top:14px;font:italic 400 15px KVGaramond,Georgia,serif;color:rgba(29,28,32,.7)}
 @keyframes bob{0%,100%{transform:none}50%{transform:translateY(-4px)}}
 @media (prefers-reduced-motion:reduce){.ln{transition:none;filter:none;transform:none}.t1 .ch{transition:none}.ln.on .slam{animation:none}}
 </style></head><body>
-<div class="stage" id="stage">
+<div class="stage" id="stage" inert>
   <div class="bars" id="bars"></div>
   <div class="words" id="words" aria-live="polite"></div>
   <button class="pill explore" id="explore">Explore the pilot</button>
@@ -103,7 +103,7 @@ body{font-family:KVGaramond,Georgia,serif;color:var(--ink);user-select:none;-web
   <button class="nav" id="next" aria-label="Next">&rsaquo;</button>
   <div class="dip" id="dip"></div>
 </div>
-<div class="cover" id="cover"><div class="go"><span>Tap to begin</span><small>Best with sound</small></div></div>
+<div class="cover" id="cover"><div class="go"><span id="start" role="button" tabindex="0">Tap to begin</span><small>Best with sound</small></div></div>
 <script>
 {
 // one continuous video per chapter; each line is its own card and the words change over the moving picture
@@ -295,13 +295,15 @@ function begin(e){
   if (e){ e.preventDefault(); e.stopPropagation(); }
   if (started) return;
   started = true; cover.classList.add('off');
+  stage.inert = false; cover.inert = true;
+  requestAnimationFrame(() => { const first = [...stage.querySelectorAll('a[href], button')].find(el => { const cs = getComputedStyle(el); return el.offsetParent !== null && cs.visibility !== 'hidden' && +cs.opacity > 0.05 && cs.pointerEvents !== 'none'; }); if (first) first.focus({preventScroll: true}); });
   const de = document.documentElement, ios = /iP(hone|ad|od)/.test(navigator.userAgent);
   if (!ios && de.requestFullscreen) de.requestFullscreen({navigationUI: 'hide'}).catch(() => {});
   initAudio();
   enterChapter(0, 0, 0);
 }
 cover.addEventListener('touchend', begin, {passive: false}); cover.addEventListener('click', begin);
-addEventListener('keydown', e => { if (!started){ begin(); return; } if (e.key === 'ArrowRight' || e.key === ' ') forward(); else if (e.key === 'ArrowLeft') back(); });
+addEventListener('keydown', e => { if (!started){ if (e.key === 'Enter' || e.key === ' '){ begin(e); } return; } if (e.key === 'ArrowRight' || e.key === ' ') forward(); else if (e.key === 'ArrowLeft') back(); });
 matchMedia('(orientation: portrait) and (max-width: 820px)').addEventListener('change', m => { if (!m.matches) location.replace('./'); });
 setCard(0, true); ci = 0; preload(0);
 backB.disabled = true;

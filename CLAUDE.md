@@ -41,6 +41,8 @@
 
 **kvintro gotchas (2026-12-08):**
 - `index.html` is the widescreen deck and sends upright phones (`orientation: portrait` and `max-width: 820px`) to `m.html`. The link preview tags are in both pages.
+- The delivered `index.html` and `m.html` were patched after delivery (see "Fixes made after delivery" in the changelog). Re-apply them if a new delivery does not include them.
+- iPhone ignores `audio.volume`: any fade must go through Web Audio.
 - A macOS safety check blocks scripted bulk file removals in unattended sessions; plan deck swaps so they do not depend on deleting anything.
 - Testing: `python3 -m http.server` has no Range support, and starting a custom local server raised a macOS pop-up. Answering Playwright requests from disk with `context.route`, or testing the live URL, avoids both.
 - The `_redirects` catch-all is not forced, so real files under `/kvintro/` are served normally; a missing file returns the homepage with status 200, so check content type, not just status.

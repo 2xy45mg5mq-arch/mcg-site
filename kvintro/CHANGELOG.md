@@ -6,6 +6,18 @@
 - `m.html`: upright phone version, one re-rendered clip per line (`b/`), sound through Web Audio with a phone mix (`build_m.mp3`, `climax_m.mp3`, per-line effects), cover still `cover_v.jpg`.
 - Link preview: `og.jpg`.
 
+### Fixes made after delivery (fold these into the next build, or a fresh copy will undo them)
+- `m.html`: picture anchored to the top of the screen (on shorter phones the cast cards were cropped off or sat under the progress bars); "HATAY PROVINCE" and "SETTING UP THE SERIES" no longer split.
+- `index.html`: music levels go through Web Audio (on iPhone both tracks played at once from the climax on); sideways phones get a slimmer control bar, a larger picture, and "Explore the pilot" in the corner instead of over the credit.
+
+### Open
+- Not checked on a physical phone; tested in Chrome emulating phone sizes.
+- Baked into the upright clips, so they need a re-render: on the Syria pages "YILMAZ GROVE" and "BRANDO'S COMPOUND" run off the left edge; the large "TÜRKİYE" lettering sits behind the cast cards on some pages.
+- On very tall full-screen phones the sides of the picture are cropped (for example "INCIRLIK" and the CIA tag).
+- Story text on sideways phones is still small.
+- Turning the phone mid-story restarts at the cover.
+- `m.html` includes Android vibration and swipe up/down page turns.
+
 ### Unused files
 `v/`, `m/` (the folder, not `m.html`), `w/` and `cover-up.jpg` belong to an earlier attempt the same day. Nothing loads them. They can be deleted. That attempt is kept on the git branch `kvintro-phone`.
 

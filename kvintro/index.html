@@ -121,6 +121,15 @@ strong{font-weight:700;letter-spacing:.01em}
 .bar{flex:1;display:flex;gap:3px;min-width:120px}
 .bar i{flex:1;height:4px;border-radius:2px;background:#33352e;cursor:pointer}
 .bar i.done{background:#5f7646}.bar i.cur{background:linear-gradient(90deg,var(--acc) var(--p,0%),#4a523f var(--p,0%));transition:--p .4s}
+/* sideways phones only: same look, slimmer controls so the picture and type are as large as they can be */
+@media (orientation:landscape) and (pointer:coarse) and (max-height:520px){
+body{height:100vh;height:100dvh}
+.stage{padding:4px}
+.frame{width:min(100%,calc((100vh - 48px)*16/9));width:min(100%,calc((100dvh - 48px)*16/9))}
+.rail{padding:0 14px 4px;gap:8px;flex-wrap:nowrap}
+.rail button{min-height:36px;min-width:36px;padding:0 12px}
+.explore,.explore.on{left:auto;right:2.5%;top:auto;bottom:4%;transform:none;animation:none;min-height:30px;font-size:max(9px,1.15cqw);padding:0 12px;white-space:nowrap}
+}
 </style>
 </head><body>
 <div class="stage" id="stage"><div class="frame" id="frame">
@@ -262,17 +271,33 @@ document.getElementById('replay').addEventListener('click', () => { if (started)
 bar.addEventListener('click', e => { const k = e.target.dataset.k; if (k === undefined) return; if (!started){ started = true; begin.classList.add('off'); } go(+k, +k < i); });
 // music: builds page by page; the full ensemble lands when the threats close in
 let fadeT = null;
+// iPhone and iPad ignore audio.volume, so the levels go through Web Audio gain nodes
+let actx = null, gains = null;
+const levels = new Map([[aud, 1], [aud2, 1]]);
+const level = el => levels.get(el);
+function setLevel(el, v){ levels.set(el, v); if (gains) gains.get(el).gain.value = v; else el.volume = v; }
+function unlockAudio(){
+  if (actx){ if (actx.state !== 'running') actx.resume().catch(()=>{}); return; }
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return;
+  try {
+    if (navigator.audioSession) navigator.audioSession.type = 'playback';
+    actx = new AC();
+    gains = new Map([aud, aud2].map(el => { const g = actx.createGain(); actx.createMediaElementSource(el).connect(g); g.connect(actx.destination); return [el, g]; }));
+    actx.resume().catch(()=>{});
+  } catch(e){ actx = null; gains = null; }
+}
 function mixTo(){
   if (!musicOn || !started) return;
+  unlockAudio();
   const up = i >= CLIMAX_AT, target = up ? aud2 : aud, other = up ? aud : aud2;
   const lvl = up ? 1 : 0.45 + 0.55 * Math.min(1, Math.max(0, i) / (CLIMAX_AT - 1));
-  if (target.paused){ if (up) target.currentTime = 0; target.volume = 0; target.play().catch(()=>{}); }
+  if (target.paused){ if (up) target.currentTime = 0; setLevel(target, 0); target.play().catch(()=>{}); }
   clearInterval(fadeT);
   fadeT = setInterval(() => {
     let done = true;
     const d = up ? 0.12 : 0.04;
-    if (Math.abs(target.volume - lvl) > 0.02){ target.volume = Math.max(0, Math.min(1, target.volume + Math.sign(lvl - target.volume) * d)); done = false; }
-    if (!other.paused){ other.volume = Math.max(0, other.volume - 0.05); if (other.volume <= 0.01) other.pause(); else done = false; }
+    if (Math.abs(level(target) - lvl) > 0.02){ setLevel(target, Math.max(0, Math.min(1, level(target) + Math.sign(lvl - level(target)) * d))); done = false; }
+    if (!other.paused){ setLevel(other, Math.max(0, level(other) - 0.05)); if (level(other) <= 0.01) other.pause(); else done = false; }
     if (done) clearInterval(fadeT);
   }, 60);
 }

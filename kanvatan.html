@@ -11,60 +11,56 @@
 </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#e2dfd7">
+  <meta name="theme-color" content="#cdc3ad">
   <title>KAN VATAN — Blood at the Roots</title>
   <meta name="description" content="Kan Vatan is a Turkish-American dizi. An embattled family of Turkish olive growers discovers a rogue American spy hiding on their dying grove — just when they need him.">
   <meta property="og:title" content="Kan Vatan — A Turkish-American Dizi">
-  <meta property="og:description" content="An embattled family of Turkish olive growers discovers a rogue American spy hiding on their dying grove — just when they need him.">
+  <meta property="og:description" content="Olive growers, a rogue American spy, and a dying grove on the Syrian border.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="https://coyne-green.com/images/og-kanvatan.jpg">
+  <meta property="og:image" content="https://coyne-green.com/images/og-kanvatan-v2.jpg">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:image:type" content="image/jpeg">
   <meta property="og:url" content="https://coyne-green.com/kanvatan">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Kan Vatan — A Turkish-American Dizi">
-  <meta name="twitter:description" content="An embattled family of Turkish olive growers discovers a rogue American spy hiding on their dying grove — just when they need him.">
-  <meta name="twitter:image" content="https://coyne-green.com/images/og-kanvatan.jpg">
+  <meta name="twitter:description" content="Olive growers, a rogue American spy, and a dying grove on the Syrian border.">
+  <meta name="twitter:image" content="https://coyne-green.com/images/og-kanvatan-v2.jpg">
   <link rel="icon" type="image/svg+xml" href="/favicon.svg">
   <link rel="icon" type="image/png" href="/favicon.png" sizes="32x32">
   <link rel="apple-touch-icon" href="/favicon.png">
   <link rel="canonical" href="https://coyne-green.com/kanvatan">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Libre+Caslon+Text:ital,wght@0,400;0,700;1,400&family=Special+Elite&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=EB+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Libre+Caslon+Text:wght@400;700&family=Special+Elite&display=swap" rel="stylesheet">
   <style>
-    /* Kan Vatan page. Palette, type and art follow the /kvintro deck: paper, ink, olive green, one red. */
+    /* Kan Vatan. Aged paper, ink, the deck's own art; dark blood red used only for "Blood" and the roots at the close. */
     *{margin:0;padding:0;box-sizing:border-box}
-    html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;background:#e2dfd7;overflow-x:clip}
-    :root{
-      --paper:#e2dfd7;--paper-hi:#efebe3;--ink:#1d1c20;--body:rgba(29,28,32,.86);--dim:#6f6a5f;
-      --land:#304e2c;--land-dk:#243c21;--blood:#a3201b;--hair:rgba(29,28,32,.16);
-      --pad:clamp(20px,5vw,48px);
-    }
-    body{font-family:'EB Garamond',Georgia,serif;background:var(--paper);color:var(--body);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden;position:relative}
-    /* paper grain */
-    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.35;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .45 0 0 0 0 .42 0 0 0 0 .36 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-    body>*{position:relative;z-index:1}
+    html{scroll-behavior:smooth;scroll-padding-top:110px;-webkit-text-size-adjust:100%;background:#cdc3ad;overflow-x:clip}
+    :root{--paper:#cdc3ad;--card:#ddd5c3;--ink:#16130e;--body:rgba(22,19,14,.9);--dim:#5c5242;--hair:rgba(22,19,14,.2);--red:#7e1610;--pad:clamp(20px,5vw,48px)}
+    body{font-family:'EB Garamond',Georgia,serif;font-weight:500;background:var(--paper);color:var(--body);line-height:1.6;font-size:18px;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;overflow-x:hidden}
+    body::before{content:'';position:fixed;inset:0;pointer-events:none;z-index:200;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .3 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    body::after{content:'';position:fixed;inset:0;pointer-events:none;z-index:199;background:radial-gradient(ellipse 85% 75% at 50% 45%,rgba(0,0,0,0) 52%,rgba(52,38,20,.38) 100%)}
     body.locked{overflow:hidden}
     img,video{display:block;max-width:100%}
     a{color:inherit}
+    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 
-    /* --- NAV (sitewide markup; ink on paper for this page) --- */
+    /* --- NAV (sitewide markup, ink on paper on this page) --- */
     .container{max-width:1100px;margin:0 auto;padding:0 24px}
     nav{position:fixed;top:0;width:100%;z-index:100;padding:24px 0;background:transparent;transition:all .4s}
-    nav.scrolled{background:rgba(226,223,215,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-bottom:1px solid var(--hair);padding:16px 0}
+    nav.scrolled{background:rgba(205,195,173,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);padding:14px 0}
     nav .container{display:flex;justify-content:space-between;align-items:center}
     .logo{font-family:'Bebas Neue',sans-serif;font-weight:600;font-size:1.1rem;letter-spacing:4px;color:var(--ink);text-decoration:none}
     .nav-links{display:flex;gap:40px}
-    .nav-links a{color:rgba(29,28,32,.62);text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.14em;font-weight:400;text-transform:uppercase;transition:color .2s}
+    .nav-links a{color:rgba(22,19,14,.68);text-decoration:none;font-family:'Bebas Neue',sans-serif;font-size:1.05rem;letter-spacing:.14em;font-weight:400;text-transform:uppercase;transition:color .2s}
     .nav-links a:hover{color:var(--ink)}
     .nav-item{display:flex;align-items:center;position:relative}
     .nav-item>a{cursor:pointer}
-    .dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:160px;background:rgba(239,235,227,.98);border:1px solid var(--hair);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;margin-top:12px;box-shadow:0 12px 30px -18px rgba(29,28,32,.5)}
+    .dropdown{position:absolute;top:100%;left:50%;transform:translateX(-50%);min-width:160px;background:#e3dccb;border:1px solid var(--hair);border-radius:4px;padding:8px 0;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s;margin-top:12px;box-shadow:0 12px 30px -18px rgba(22,19,14,.6)}
     .nav-item:hover .dropdown,.nav-item .dropdown.open,.nav-item:focus-within .dropdown{opacity:1;visibility:visible}
-    .dropdown a{display:block;padding:10px 20px;color:rgba(29,28,32,.62);text-decoration:none;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}
-    .dropdown a:hover{color:var(--ink);background:rgba(29,28,32,.05)}
+    .dropdown a{display:block;padding:10px 20px;color:rgba(22,19,14,.68);text-decoration:none;font-size:.75rem;letter-spacing:1px;text-transform:uppercase;transition:all .2s;white-space:nowrap}
+    .dropdown a:hover{color:var(--ink);background:rgba(22,19,14,.06)}
     .dropdown-divider{height:1px;background:var(--hair);margin:4px 12px}
     .nav-links>a,.nav-item>a{position:relative}
     .nav-links>a::after,.nav-item>a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:1px;background:var(--ink);transition:width .3s ease}
@@ -72,147 +68,134 @@
     @media(max-width:600px){.nav-links{gap:20px}}
     @media(max-width:480px){.nav-links a{font-size:.85rem;letter-spacing:.12em}}
 
+    /* Section index: appears once you're past the title page */
+    .index{position:fixed;left:0;right:0;top:57px;z-index:99;display:flex;justify-content:center;gap:clamp(18px,4vw,44px);padding:10px var(--pad) 9px;background:rgba(205,195,173,.95);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--hair);transform:translateY(-110%);opacity:0;transition:transform .35s ease,opacity .35s ease;overflow-x:auto;scrollbar-width:none;white-space:nowrap}
+    .index::-webkit-scrollbar{display:none}
+    .index.on{transform:none;opacity:1}
+    .index a{font-family:'Special Elite','Courier New',monospace;font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;color:var(--dim);text-decoration:none;padding:6px 0;flex:none}
+    .index a:hover,.index a.cur{color:var(--ink)}
+    .index a.cur{border-bottom:1px solid var(--ink)}
+    @media(max-width:600px){.index{justify-content:flex-start;top:53px}}
+
     /* --- SHARED --- */
     .wrap{max-width:1100px;margin:0 auto;padding:0 var(--pad)}
     .measure{max-width:680px;margin:0 auto}
-    .section{padding:clamp(72px,10vw,120px) 0}
-    .heading{display:flex;justify-content:center;margin-bottom:clamp(40px,6vw,64px)}
-    .heading h2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(1.05rem,2vw,1.3rem);letter-spacing:.24em;text-transform:uppercase;color:var(--ink);border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding:.6em .3em .5em .54em;text-align:center}
-    .sub{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.05rem;letter-spacing:.18em;text-transform:uppercase;color:var(--land);margin-bottom:14px}
-    .prose p{font-size:1.22rem;line-height:1.62;margin-bottom:20px;text-wrap:pretty}
+    .section{padding:clamp(64px,9vw,110px) 0}
+    .heading{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(1.15rem,2vw,1.4rem);letter-spacing:.3em;text-transform:uppercase;color:var(--ink);text-align:center;margin:0 -.3em clamp(40px,6vw,60px) 0}
+    .sub{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.02rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+    .label{font-family:'Special Elite','Courier New',monospace;font-size:.74rem;letter-spacing:.26em;text-transform:uppercase;color:var(--dim)}
+    .prose p{font-size:1.2rem;line-height:1.62;margin-bottom:20px;text-wrap:pretty}
     .prose p:last-child{margin-bottom:0}
-    .orn{display:flex;align-items:center;justify-content:center;gap:14px;color:var(--land);opacity:.55}
-    .orn::before,.orn::after{content:'';height:1px;width:min(22vw,180px);background:currentColor}
-    .orn i{width:6px;height:6px;border:1px solid currentColor;transform:rotate(45deg)}
-
-    /* Buttons: the deck's pills */
-    .pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:14px 28px 12px;font-family:'Special Elite','Courier New',monospace;font-size:.86rem;letter-spacing:.22em;line-height:1;text-transform:uppercase;text-decoration:none;cursor:pointer;border-radius:999px;transition:background .2s,color .2s,border-color .2s}
-    .pill--go{background:var(--land);color:#ece7dc;border:1px solid var(--land);box-shadow:0 10px 24px -14px rgba(29,28,32,.7)}
-    .pill--go:hover{background:var(--land-dk);border-color:var(--land-dk)}
-    .pill--line{background:rgba(239,235,227,.55);color:var(--land);border:1px solid rgba(48,78,44,.55)}
-    .pill--line:hover{background:var(--land);color:#ece7dc;border-color:var(--land)}
-    .tri{width:0;height:0;border-left:8px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent;transform:translateY(-1px)}
-    .chev{display:inline-block;width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
+    .go{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:50px;padding:15px 30px 13px;background:var(--ink);color:#e8e1d0;font-family:'Special Elite','Courier New',monospace;font-size:.82rem;letter-spacing:.24em;text-transform:uppercase;text-decoration:none;border:0;border-radius:2px;cursor:pointer;transition:background .2s}
+    .go:hover{background:#2b251b}
+    .go i{border-left:8px solid currentColor;border-top:5.5px solid transparent;border-bottom:5.5px solid transparent}
+    .link{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 0 4px;background:none;border:0;border-bottom:1px solid rgba(22,19,14,.45);font-family:'Special Elite','Courier New',monospace;font-size:.78rem;letter-spacing:.24em;text-transform:uppercase;color:var(--ink);text-decoration:none;cursor:pointer}
+    .link:hover{border-bottom-color:var(--ink)}
+    .chev{width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-3px) rotate(45deg);transition:transform .3s}
     [aria-expanded="true"] .chev,.note[open] .chev{transform:translateY(1px) rotate(-135deg)}
-    a:focus-visible,button:focus-visible,summary:focus-visible{outline:2px solid var(--land);outline-offset:3px}
+    .open-grid{display:grid;grid-template-rows:0fr;transition:grid-template-rows .6s ease}
+    .open-grid.open{grid-template-rows:1fr}
+    .open-grid>div{overflow:hidden}
 
-    /* Plates: frames from the deck */
-    .plate{position:relative;background:var(--paper-hi);padding:7px;box-shadow:0 0 0 1px var(--hair),0 24px 44px -30px rgba(29,28,32,.55)}
-    .plate img{width:100%;height:100%;object-fit:cover}
+    /* --- HERO --- */
+    .hero{position:relative;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;text-align:center;padding:0 var(--pad) clamp(44px,7vh,72px);overflow:hidden}
+    .hero .bg{position:absolute;left:0;right:0;top:0;height:74%}
+    .hero .bg video{width:100%;height:100%;object-fit:cover;object-position:50% 34%;mix-blend-mode:multiply}
+    .hero .bg::after{content:'';position:absolute;inset:0;background:linear-gradient(to bottom,rgba(205,195,173,0) 46%,rgba(205,195,173,.85) 76%,var(--paper) 96%)}
+    .hero>*:not(.bg){position:relative}
+    .t-title{white-space:nowrap;font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(2.6rem,6.4vw,5.2rem);letter-spacing:.14em;margin-right:-.14em;color:var(--ink);line-height:1}
+    .t-sub{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(.78rem,1.2vw,.95rem);letter-spacing:.62em;margin:16px -.62em 0 0;text-transform:uppercase;color:var(--ink)}
+    .t-sub b{color:var(--red);font-weight:400}
+    .t-by{margin-top:26px;line-height:2}
+    .t-name{font-family:'Libre Caslon Text',Georgia,serif;font-size:1.15rem;letter-spacing:.08em;color:var(--ink);line-height:1.4;margin-top:2px}
+    .t-dizi{margin-top:10px}
+    .t-log{font-size:clamp(1.2rem,1.7vw,1.38rem);line-height:1.5;max-width:30em;margin:26px auto 30px;color:var(--ink);text-wrap:balance}
+    .t-ov{margin-top:20px}
+    @media(min-width:861px){
+      .hero{justify-content:center;padding-top:84px}
+      .hero>.t-title{order:1}.hero>.t-sub{order:2}
+      .hero .bg{order:3;position:relative;height:66vh;width:100%;margin:-6vh 0 -10vh}
+      .hero .bg video{object-fit:contain;object-position:50% 50%}
+      .hero .bg::after{display:none}
+      .t-by{order:4;margin-top:0}.t-name{order:5}.t-dizi{order:6}.t-log{order:7}.t-go{order:8}.t-ov{order:9}
+    }
 
-    /* --- HERO: the deck's title page --- */
-    .hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:96px var(--pad) 56px}
-    .t-title{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(3rem,7vw,5.6rem);letter-spacing:.1em;line-height:1;color:var(--ink);white-space:nowrap;margin-right:-.1em}
-    .t-sub{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(.82rem,1.5vw,1.05rem);letter-spacing:.62em;text-transform:uppercase;color:var(--ink);margin:14px -.62em 0 0}
-    .t-sub b{color:var(--blood);font-weight:400}
-    .tree{width:min(640px,100%);aspect-ratio:16/9;margin:0 auto -10px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 44% 47% at 50% 44%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 44% 47% at 50% 44%,#000 58%,transparent 100%);pointer-events:none}
-    .tree video{width:100%;height:100%;object-fit:cover}
-    @media(max-height:820px) and (min-width:601px){.tree{width:min(540px,100%)}}
-    .t-by{font-family:'Special Elite','Courier New',monospace;font-size:.72rem;letter-spacing:.32em;text-transform:uppercase;color:var(--dim)}
-    .t-name{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(1.3rem,2vw,1.55rem);letter-spacing:.06em;color:var(--ink);margin-top:6px}
-    .t-dizi{font-style:italic;font-size:clamp(1.15rem,1.7vw,1.3rem);color:var(--land);margin-top:10px}
-    .t-log{font-size:clamp(1.25rem,1.9vw,1.42rem);line-height:1.5;color:var(--ink);max-width:31em;margin:24px auto 28px;text-wrap:balance}
-    .t-acts{display:flex;flex-direction:column;align-items:center;gap:14px}
+    /* Series Overview panel */
+    .story-inner{padding-top:12px;padding-bottom:clamp(56px,8vw,90px)}
+    .dateline{margin-bottom:22px}
+    .engine{margin-top:clamp(40px,6vw,56px);padding-top:clamp(36px,5vw,48px);border-top:1px solid var(--hair)}
 
-    .story{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s ease}
-    .story.open{grid-template-rows:1fr}
-    .story>div{overflow:hidden}
-    .story-inner{padding-top:16px;padding-bottom:clamp(56px,8vw,96px)}
-    .dateline{font-family:'Libre Caslon Text',Georgia,serif;font-size:1.05rem;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:22px}
-    .engine{margin-top:clamp(44px,6vw,60px);padding-top:clamp(40px,5vw,52px);border-top:1px solid var(--hair)}
-    .question{font-style:italic;color:var(--land)}
+    /* Establishing shots: the deck's own maps, full width */
+    .band{position:relative;height:clamp(220px,38vw,460px);overflow:hidden}
+    .band img{width:100%;height:100%;object-fit:cover;mix-blend-mode:multiply;opacity:.92;-webkit-mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 100%);mask-image:radial-gradient(ellipse 62% 58% at 50% 50%,#000 45%,transparent 100%)}
+    .band--grove img{object-position:50% 22%}
 
-    /* --- WHY (no heading) --- */
-    .lead-line{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(1.55rem,3vw,2.15rem);line-height:1.3;color:var(--ink);margin-bottom:30px;text-wrap:balance}
-    .note{margin-top:40px}
-    .note summary{list-style:none;display:inline-flex}
+    /* Why (no heading) */
+    .lead-line{font-family:'Libre Caslon Text',Georgia,serif;font-size:clamp(1.5rem,2.9vw,2.1rem);line-height:1.32;color:var(--ink);margin-bottom:30px;text-wrap:balance}
+    .note{margin-top:34px}
+    .note summary{list-style:none;display:flex;width:max-content;margin:0 auto}
     .note summary::-webkit-details-marker{display:none}
-    .note-body{padding-top:32px}
-    .note-body p{font-size:1.2rem;line-height:1.64;margin-bottom:18px}
+    .note-body{padding-top:30px}
     .sig{font-family:'Libre Caslon Text',Georgia,serif;color:var(--ink);line-height:1.5!important;margin-top:26px}
-    .sig span{display:block;font-family:'EB Garamond',Georgia,serif;font-style:italic;color:var(--dim)}
+    .sig span{display:block;font-family:'EB Garamond',Georgia,serif;color:var(--dim)}
 
-    /* --- CHARACTERS --- */
-    .leads{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(28px,4vw,52px)}
-    .lead{display:flex;flex-direction:column}
-    .stamp{width:124px;aspect-ratio:252/228;background:var(--paper-hi);padding:6px;box-shadow:0 0 0 1px var(--hair),0 10px 20px -14px rgba(29,28,32,.6);margin-bottom:22px;transform:rotate(-1.4deg)}
-    .lead:nth-child(2) .stamp{transform:rotate(1deg)}
-    .lead:nth-child(3) .stamp{transform:rotate(-.6deg)}
-    .stamp img{width:100%;height:100%;object-fit:cover}
-    .name{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.32rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);line-height:1.15}
-    .role{font-style:italic;font-size:1.12rem;color:var(--land);margin:4px 0 14px}
-    .lead p:not(.role),.cast p:not(.role){font-size:1.12rem;line-height:1.6;text-wrap:pretty}
-    .more{margin-top:clamp(40px,6vw,56px);display:flex;justify-content:center}
-    .cast-wrap{display:grid;grid-template-rows:0fr;transition:grid-template-rows .65s ease}
-    .cast-wrap.open{grid-template-rows:1fr}
-    .cast-wrap>div{overflow:hidden}
-    .cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:40px 56px;padding-top:clamp(40px,6vw,56px)}
-    .cast article{border-top:1px solid var(--hair);padding-top:20px}
-    .cast .name{font-size:1.12rem}
-    .cast .age{font-family:'EB Garamond',Georgia,serif;letter-spacing:.02em;text-transform:none;color:var(--dim);margin-left:4px}
-    .cast .role{font-size:1.05rem;margin:2px 0 10px}
+    /* Characters: case files */
+    .files{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,3vw,36px)}
+    .file{background:var(--card);padding:26px 26px 30px;box-shadow:0 1px 0 rgba(22,19,14,.15),0 22px 40px -30px rgba(22,19,14,.7);position:relative}
+    .file::before{content:'';position:absolute;left:0;right:0;top:0;height:3px;background:var(--ink);opacity:.85}
+    .file .photo{width:118px;aspect-ratio:252/228;background:#efe9dc;padding:5px;box-shadow:0 0 0 1px var(--hair);margin-bottom:20px}
+    .file .photo img{width:100%;height:100%;object-fit:cover;filter:sepia(.25)}
+    .file .label{display:block;margin-bottom:6px}
+    .name{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:1.3rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink);line-height:1.2;margin-bottom:14px}
+    .file p{font-size:1.1rem;line-height:1.6;text-wrap:pretty}
+    .cast-toggle{margin-top:clamp(36px,5vw,52px);text-align:center}
+    .cast-block{margin-top:clamp(36px,5vw,52px);padding-top:clamp(36px,5vw,52px);border-top:1px solid var(--hair)}
+    .cast-block .heading{font-size:1.05rem;margin-bottom:clamp(28px,4vw,40px)}
+    .cast{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px 56px}
+    .cast .label{display:block;margin-bottom:4px}
+    .cast .name{font-size:1.06rem;margin-bottom:8px}
+    .cast .age{letter-spacing:.04em;text-transform:none;color:var(--dim)}
+    .cast p{font-size:1.06rem;line-height:1.58;text-wrap:pretty}
 
-    /* --- THEMES --- */
-    .world{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,6vw,72px);align-items:start}
-    .world .plate{aspect-ratio:16/9;position:sticky;top:110px}
-    .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,72px);margin-top:clamp(56px,8vw,84px)}
+    /* Themes */
+    .pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,72px);margin-top:clamp(52px,7vw,76px)}
     .theme+.theme{margin-top:44px}
 
-    /* --- CLOSE --- */
-    .close-sec{text-align:center;padding:clamp(56px,8vw,96px) 0 clamp(80px,10vw,120px)}
-    .end-tree{width:min(520px,100%);aspect-ratio:16/9;margin:0 auto 18px;overflow:hidden;-webkit-mask-image:radial-gradient(ellipse 44% 47% at 50% 50%,#000 58%,transparent 100%);mask-image:radial-gradient(ellipse 44% 47% at 50% 50%,#000 58%,transparent 100%)}
-    .end-tree img{width:100%;height:100%;object-fit:cover}
-    @media(max-width:600px){.end-tree{width:calc(100% + 2*var(--pad));max-width:none;aspect-ratio:4/3;margin:0 calc(-1*var(--pad)) 10px}.end-tree img{width:150%;max-width:none;margin-left:-25%}}
-    .c-title{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(2rem,4vw,2.7rem);letter-spacing:.1em;color:var(--ink);line-height:1;margin-right:-.1em}
-    .c-sub{font-family:'Libre Caslon Text',Georgia,serif;font-size:.86rem;letter-spacing:.62em;text-transform:uppercase;color:var(--ink);margin:12px -.62em 34px 0}
-    .c-sub b{color:var(--blood);font-weight:400}
-    .quiet{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+    /* Close: the roots turn red */
+    .close-sec{text-align:center;padding:0 0 clamp(90px,11vw,130px)}
+    .end-roots{width:min(900px,100%);margin:0 auto 34px}
+    .end-roots img{display:block;width:100%;height:auto;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 30%);mask-image:linear-gradient(to bottom,transparent 0,#000 30%)}
+    .quiet{display:flex;flex-direction:column;align-items:center;gap:18px}
 
-    /* --- FOOTER --- */
-    .copyright-footer{text-align:center;padding:56px 20px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
+    /* Footer */
+    .copyright-footer{text-align:center;padding:48px 20px calc(40px + env(safe-area-inset-bottom));border-top:1px solid var(--hair)}
     .copyright-footer p{color:var(--dim);font-size:.85rem;line-height:1.7}
 
-    /* --- OVERLAY (the deck, played over the page) --- */
+    /* Overlay (the deck, played over the page) */
     .overlay{position:fixed;inset:0;z-index:300;background:#0f0f0c;opacity:0;visibility:hidden;transition:opacity .45s ease,visibility 0s linear .45s}
     .overlay.open{opacity:1;visibility:visible;transition:opacity .45s ease}
     .overlay iframe{position:absolute;inset:0;width:100%;height:100%;border:0;background:#efebe3}
     .x{position:absolute;z-index:2;top:calc(env(safe-area-inset-top) + 18px);right:calc(env(safe-area-inset-right) + 16px);width:46px;height:46px;border-radius:50%;border:1px solid rgba(239,235,227,.35);background:rgba(15,15,12,.72);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);cursor:pointer;display:grid;place-items:center}
     .x::before,.x::after{content:'';position:absolute;width:18px;height:1.5px;background:#efebe3;transform:rotate(45deg)}
     .x::after{transform:rotate(-45deg)}
-    .x:hover{background:rgba(15,15,12,.92)}
+    /* The deck has its own exit (posts {kv:'close'}), so the page's ✕ stays hidden while the deck is open */
+    .overlay .x{display:none}
 
-    /* --- REVEAL --- */
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .8s ease-out,transform .8s ease-out}
+    /* Reveal: short, never fully invisible */
+    .reveal{opacity:.5;transform:translateY(8px);transition:opacity .45s ease-out,transform .45s ease-out}
     .reveal.visible{opacity:1;transform:none}
 
-    /* --- RESPONSIVE --- */
-    @media(max-width:980px){
-      .leads{grid-template-columns:1fr;gap:48px;max-width:640px;margin:0 auto}
-      .lead{display:grid;grid-template-columns:124px minmax(0,1fr);column-gap:26px;align-content:start}
-      .lead .stamp{grid-row:1/span 3;margin-bottom:0}
-      .lead .name,.lead .role,.lead p{grid-column:2}
-    }
-    @media(max-width:860px){
-      .world,.pair{grid-template-columns:1fr}
-      .world .plate{position:static}
-      .cast{grid-template-columns:1fr;gap:32px}
-      .prose p{font-size:1.19rem;line-height:1.56}
-    }
+    @media(max-width:980px){.files{grid-template-columns:1fr;max-width:620px;margin:0 auto}}
+    @media(max-width:860px){.pair,.cast{grid-template-columns:1fr}.prose p{font-size:1.17rem;line-height:1.58}}
     @media(max-width:600px){
-      .hero{padding-top:96px}
-      .t-title{font-size:clamp(2.3rem,11.6vw,3.4rem)}
+      .hero .bg{height:56%}.hero .bg video{object-position:50% 45%}
+      .hero .bg::after{background:linear-gradient(to bottom,rgba(205,195,173,0) 46%,rgba(205,195,173,.85) 76%,var(--paper) 96%)}
+      .t-title{font-size:clamp(2.1rem,10.4vw,3.2rem)}
+      .heading{letter-spacing:.2em;margin-right:-.2em}
       .t-sub{letter-spacing:.46em;margin-right:-.46em}
-      .tree{width:calc(100% + 2*var(--pad));max-width:none;aspect-ratio:4/3;margin:-2vw 0 -8vw}
-      .tree video{width:150%;max-width:none;margin-left:-25%}
-      .t-log{margin:26px auto 28px}
-      .t-acts,.quiet{align-items:stretch;flex-direction:column;width:100%}
-      .t-acts .pill,.quiet .pill{width:100%}
-      .lead{grid-template-columns:96px minmax(0,1fr);column-gap:18px}
-      .stamp{width:96px}
-      .lead .stamp{grid-row:1/span 2}
-      .lead .role{margin:4px 0 0;align-self:start}
-      .lead .name{align-self:end}
-      .lead p:not(.role){grid-column:1/-1;margin-top:16px}
+      .t-go,.quiet .go{width:100%}
+      .file{padding:22px 20px 26px}
+      .end-roots{width:calc(100% + 2*var(--pad));margin:0 calc(-1*var(--pad)) 26px}
       .x{top:calc(env(safe-area-inset-top) + 26px);right:calc(env(safe-area-inset-right) + 10px);width:44px;height:44px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
@@ -240,29 +223,31 @@
     </div>
   </nav>
 
+  <div class="index" id="index" aria-label="Sections">
+    <a href="#story" data-sec="story">Overview</a>
+    <a href="#why" data-sec="why">Why Kan Vatan</a>
+    <a href="#characters" data-sec="characters">Characters</a>
+    <a href="#themes" data-sec="themes">Themes</a>
+  </div>
+
   <main>
-  <!-- HERO -->
-  <header class="hero">
+  <header class="hero" id="top">
+    <div class="bg" aria-hidden="true"><video src="/images/kv_paper_loop.mp4" poster="/images/kv_paper_poster.webp" autoplay muted loop playsinline preload="auto"></video></div>
     <h1 class="t-title">KAN VATAN</h1>
     <p class="t-sub"><b>Blood</b> at the Roots</p>
-    <div class="tree" aria-hidden="true">
-      <video src="/images/kv_grove_loop.mp4" poster="/images/kv_grove_poster.webp" autoplay muted loop playsinline preload="metadata"></video>
-    </div>
-    <p class="t-by">Created by</p>
+    <p class="t-by label">Created by</p>
     <p class="t-name">Max Coyne-Green</p>
-    <p class="t-dizi">A Turkish-American Dizi</p>
+    <p class="t-dizi label">A Turkish-American Dizi</p>
     <p class="t-log">An embattled family of Turkish olive growers discovers a rogue American spy hiding on their dying grove&nbsp;— just when they need&nbsp;him.</p>
-    <div class="t-acts">
-      <button class="pill pill--go" type="button" data-open-deck><span class="tri" aria-hidden="true"></span>Explore the Story</button>
-      <button class="pill pill--line" type="button" id="storyBtn" aria-expanded="false" aria-controls="story">Series Overview <span class="chev" aria-hidden="true"></span></button>
-    </div>
+    <button class="go t-go" type="button" data-open-deck><i aria-hidden="true"></i>Explore the Story</button>
+    <button class="link t-ov" type="button" id="storyBtn" aria-expanded="false" aria-controls="story">Series Overview <span class="chev" aria-hidden="true"></span></button>
   </header>
 
-  <section class="story" id="story" aria-label="Series overview">
+  <section class="open-grid" id="story" aria-label="Series overview">
     <div>
       <div class="wrap story-inner">
         <div class="measure prose">
-          <p class="dateline">Hatay Province, 2013.</p>
+          <p class="dateline label">Hatay Province, 2013.</p>
           <p>The Yılmaz family has farmed their olive grove for seven generations. Now a blight is killing the ancient trees. But Davut, the aging patriarch, is lost to dementia. And his son Kaan is lost to his finance career in Manhattan. The family’s future depends on the daughter, Sezen.</p>
           <p>When an American agribusiness claims to have a cure, Sezen signs a contract behind her father’s back. Kaan, meanwhile, trades on the inside information about the firm’s secret new product — losing his job and visa. On his way back to Turkey for the first time in years, the enraged older brother reveals Sezen’s secret deal to Davut, driving the old man to the edge.</p>
           <p>Across the border in Syria, a CIA asset named Abe discovers the horrific nature of his mission. He kills his handler and escapes back over the mountains into Turkey. With the CIA now hunting the rogue agent, Abe disguises himself as a Syrian migrant and finds work on an ailing olive grove in Hatay.</p>
@@ -271,16 +256,15 @@
             <h3 class="sub">The Engine</h3>
             <p>Every week, something from outside comes for the grove: the foreign company, the CIA, Turkish intelligence, the war across the border, the Karahans next door.</p>
             <p>To fight it, Sezen has to lean on one of the two men on her land. Kaan fights with deals, law and foreign money. Abe fights with blood. Whichever she chooses, the land responds, the other man resents it, and someone pays the price.</p>
-            <p>Season one runs from the end of summer to the olive harvest of 2013. <span class="question">Can Sezen keep them all together and save the trees before&nbsp;harvest?</span></p>
+            <p>Season one runs from the end of summer to the olive harvest of 2013. Can Sezen keep them all together and save the trees before&nbsp;harvest?</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="orn" aria-hidden="true"><i></i></div>
+  <div class="band" aria-hidden="true"><img src="/images/kv_band_world.webp" alt="" loading="lazy" width="1280" height="720"></div>
 
-  <!-- WHY KAN VATAN (no heading) -->
   <section class="section" id="why">
     <div class="wrap">
       <div class="measure reveal">
@@ -290,7 +274,7 @@
           <p>The answer is that American audiences typically disfavor subtitle-heavy shows. That’s why, following the model of international co-productions like Narcos and Shōgun, the characters of Kan Vatan regularly speak in English for realistic, narrative-driven purposes.</p>
         </div>
         <details class="note">
-          <summary class="pill pill--line">A Note from the Writer <span class="chev" aria-hidden="true"></span></summary>
+          <summary class="link">A Note from the Writer <span class="chev" aria-hidden="true"></span></summary>
           <div class="note-body prose">
             <p>As an American married into a Turkish family who spends a significant portion of the year living in Istanbul, I’ve long been enamored with Turkish storytelling. Their oral tradition, which goes back millennia and spans most of Eurasia, is inherently cinematic and easily translatable across language and culture. So the surge in global popularity is no surprise. In fact, since I initially conceived of this story in the mountainous Kaz Dağları region of northwestern Anatolia, that popularity has only grown. Now, my goal is to translate it into a structure that resonates with American audiences. Put another way, my dream is to make something that anyone in my family will enjoy – whether it’s in Kadıköy or Philadelphia.</p>
             <p>Before writing full-time, I spent a decade managing research for hedge funds and tech companies, experience that directly shapes the institutional machinery driving the story’s conflicts.</p>
@@ -301,69 +285,66 @@
     </div>
   </section>
 
-  <div class="orn" aria-hidden="true"><i></i></div>
+  <div class="band band--grove" aria-hidden="true"><img src="/images/kv_band_grove.webp" alt="" loading="lazy" width="1280" height="720"></div>
 
-  <!-- CHARACTERS -->
   <section class="section" id="characters">
     <div class="wrap">
-      <div class="heading reveal"><h2>The Characters</h2></div>
-      <div class="leads reveal">
-        <article class="lead">
-          <div class="stamp"><img src="/images/kv_stamp_sezen.webp" alt="Engraved portrait of Sezen" loading="lazy" width="252" height="228"></div>
+      <h2 class="heading reveal">The Characters</h2>
+      <div class="files reveal">
+        <article class="file">
+          <div class="photo"><img src="/images/kv_stamp_sezen.webp" alt="Engraved portrait of Sezen" loading="lazy" width="252" height="228"></div>
+          <span class="label">Daughter of the Land</span>
           <h3 class="name">Sezen Yılmaz</h3>
-          <p class="role">Daughter of the Land</p>
           <p>The one who stayed. She gave up her foreign studies when her mother died to take care of her father. But now that her father is sick, she takes care of everything. With the blight sweeping through and her brother unavailable to help, she’s the only one left to protect the trees. And she’s done waiting for permission.</p>
         </article>
-        <article class="lead">
-          <div class="stamp"><img src="/images/kv_stamp_kaan.webp" alt="Engraved portrait of Kaan" loading="lazy" width="252" height="228"></div>
+        <article class="file">
+          <div class="photo"><img src="/images/kv_stamp_kaan.webp" alt="Engraved portrait of Kaan" loading="lazy" width="252" height="228"></div>
+          <span class="label">The Son Who Left</span>
           <h3 class="name">Kaan Yılmaz</h3>
-          <p class="role">The Son Who Left</p>
           <p>With a dream job at a New York hedge fund, he swore he’d never return to the family grove. But when he’s fired for insider trading, he’s forced to come home. And he’ll stay for the war.</p>
         </article>
-        <article class="lead">
-          <div class="stamp"><img src="/images/kv_stamp_abe.webp" alt="Engraved portrait of Abe" loading="lazy" width="252" height="228"></div>
+        <article class="file">
+          <div class="photo"><img src="/images/kv_stamp_abe.webp" alt="Engraved portrait of Abe" loading="lazy" width="252" height="228"></div>
+          <span class="label">The Nomad</span>
           <h3 class="name">Abe</h3>
-          <p class="role">The Nomad</p>
           <p>After a mission takes him across the border into Syria, the mysterious American operative comes face to face with the dark heart of humanity. When he turns on his CIA handlers, he has nowhere to go. So he disguises himself as a laborer and finds work on the Yılmaz grove. While he connects with the land in a way Kaan never could, his secrets carry a burden that will put them all at risk.</p>
         </article>
       </div>
 
-      <div class="more">
-        <button class="pill pill--line" type="button" id="castBtn" aria-expanded="false" aria-controls="cast">Full Cast <span class="chev" aria-hidden="true"></span></button>
+      <div class="cast-toggle">
+        <button class="link" type="button" id="castBtn" aria-expanded="false" aria-controls="cast">Full Cast <span class="chev" aria-hidden="true"></span></button>
       </div>
-      <div class="cast-wrap" id="cast">
+      <div class="open-grid" id="cast">
         <div>
-          <div class="cast">
-            <article><h3 class="name">Leyla <span class="age">(22)</span></h3><p class="role">The Refugee</p><p>An Alawite captive, given to Brando as a gift by the jihadists who took her town. When she learns Brando is selling Abe, she stabs him and saves Abe’s life, putting him in her debt. Abe’s promise to reunite her with her brother, Musa, is what brings them to the Yılmaz grove. And there, she’s never been in more danger. She knows what it takes to survive, and on the grove she starts gathering power, beginning with Kaan.</p></article>
-            <article><h3 class="name">Musa <span class="age">(15)</span></h3><p class="role">The Witness</p><p>Leyla’s younger brother, and a Syrian laborer on the Yılmaz grove. Musa alone knows the secret of Davut’s death, which gives him power over Sezen. And puts him at constant risk.</p></article>
-            <article><h3 class="name">Davut Yılmaz <span class="age">(70s)</span></h3><p class="role">The Patriarch</p><p>He doesn’t trust Sezen to run the grove, and wishes for his son to return. While he dies in the pilot under suspicious circumstances, he looms over the entire series.</p></article>
-            <article><h3 class="name">MEHMET DEMİR <span class="age">(55)</span></h3><p class="role">The Investigator</p><p>An MIT counterterrorism officer investigating the 2013 Reyhanlı bombing. When a strange foreigner, Abe, is spotted by Turkish drones crossing into Syria, Demir sees an escaping terrorist. And when Abe returns to the country, he’s the first one on his trail. A man trying to do the right thing, he grows more cynical with every lie he uncovers.</p></article>
-            <article><h3 class="name">Marcy</h3><p class="role">The Handler</p><p>Four foot eleven, Marcy (call sign: SNAPPER) runs covert operations from Incirlik airbase, spying on friend and foe alike. She went out on a limb to get Abe out of military prison, if only as a deniable mule to get weapons to unsavory rebels. With Abe gone rogue, her secrets are at risk. She needs to decide whether to protect her asset, or scrub him from the record.</p></article>
-            <article><h3 class="name">Brando <span class="age">(40s)</span></h3><p class="role">The Fixer</p><p>An American “philanthropist” who does business with every side of Syria’s war. The jihadists call him the Candyman. He chooses his enemies, and he’ll sell anyone, Abe included.</p></article>
-            <article><h3 class="name">Terrasource</h3><p class="role">The Foreign Empire</p><p>An American agribusiness offers a cure for the blight killing local olive trees. But they come with a price. And a level of legal and physical aggression the Yılmazes are unprepared for. They’ll work with the family’s local adversaries to get what they want, which is everything.</p></article>
-            <article><h3 class="name">Rob Green</h3><p class="role">The Researcher</p><p>The PhD candidate working for Terrasource, supplying the cure to the Yılmaz family. Doing his best, Rob gets caught between Sezen’s deceptions and Kaan’s insider trading plot.</p></article>
-            <article><h3 class="name">The Karahan Family</h3><p class="role">The Rivals</p><p>A politically connected local family that has already done what Kaan dreams of: taken land with foreign backing, and kept it by force.</p></article>
+          <div class="cast-block">
+            <h3 class="heading">Full Cast</h3>
+            <div class="cast">
+              <article><span class="label">The Refugee</span><h4 class="name">Leyla <span class="age">(22)</span></h4><p>An Alawite captive, given to Brando as a gift by the jihadists who took her town. When she learns Brando is selling Abe, she stabs him and saves Abe’s life, putting him in her debt. Abe’s promise to reunite her with her brother, Musa, is what brings them to the Yılmaz grove. And there, she’s never been in more danger. She knows what it takes to survive, and on the grove she starts gathering power, beginning with Kaan.</p></article>
+              <article><span class="label">The Witness</span><h4 class="name">Musa <span class="age">(15)</span></h4><p>Leyla’s younger brother, and a Syrian laborer on the Yılmaz grove. Musa alone knows the secret of Davut’s death, which gives him power over Sezen. And puts him at constant risk.</p></article>
+              <article><span class="label">The Patriarch</span><h4 class="name">Davut Yılmaz <span class="age">(70s)</span></h4><p>He doesn’t trust Sezen to run the grove, and wishes for his son to return. While he dies in the pilot under suspicious circumstances, he looms over the entire series.</p></article>
+              <article><span class="label">The Investigator</span><h4 class="name">MEHMET DEMİR <span class="age">(55)</span></h4><p>An MIT counterterrorism officer investigating the 2013 Reyhanlı bombing. When a strange foreigner, Abe, is spotted by Turkish drones crossing into Syria, Demir sees an escaping terrorist. And when Abe returns to the country, he’s the first one on his trail. A man trying to do the right thing, he grows more cynical with every lie he uncovers.</p></article>
+              <article><span class="label">The Handler</span><h4 class="name">Marcy</h4><p>Four foot eleven, Marcy (call sign: SNAPPER) runs covert operations from Incirlik airbase, spying on friend and foe alike. She went out on a limb to get Abe out of military prison, if only as a deniable mule to get weapons to unsavory rebels. With Abe gone rogue, her secrets are at risk. She needs to decide whether to protect her asset, or scrub him from the record.</p></article>
+              <article><span class="label">The Fixer</span><h4 class="name">Brando <span class="age">(40s)</span></h4><p>An American “philanthropist” who does business with every side of Syria’s war. The jihadists call him the Candyman. He chooses his enemies, and he’ll sell anyone, Abe included.</p></article>
+              <article><span class="label">The Foreign Empire</span><h4 class="name">Terrasource</h4><p>An American agribusiness offers a cure for the blight killing local olive trees. But they come with a price. And a level of legal and physical aggression the Yılmazes are unprepared for. They’ll work with the family’s local adversaries to get what they want, which is everything.</p></article>
+              <article><span class="label">The Researcher</span><h4 class="name">Rob Green</h4><p>The PhD candidate working for Terrasource, supplying the cure to the Yılmaz family. Doing his best, Rob gets caught between Sezen’s deceptions and Kaan’s insider trading plot.</p></article>
+              <article><span class="label">The Rivals</span><h4 class="name">The Karahan Family</h4><p>A politically connected local family that has already done what Kaan dreams of: taken land with foreign backing, and kept it by force.</p></article>
+            </div>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="orn" aria-hidden="true"><i></i></div>
+  <div class="band" aria-hidden="true"><img src="/images/kv_band_border.webp" alt="" loading="lazy" width="1280" height="720"></div>
 
-  <!-- THEMES AND CONCEPTS -->
   <section class="section" id="themes">
     <div class="wrap">
-      <div class="heading reveal"><h2>Themes and Concepts</h2></div>
-      <div class="world reveal">
-        <div class="prose">
-          <p>Hatay Province is the center of the world. Literally. It’s the geographic hinge point between three continents at the end of the silk road. And it’s been continuously inhabited for thousands of years, through the birth of countless civilizations and religions.</p>
-          <p>Its olive trees, some more than a millennium old, have witnessed everything. Tending to these groves are deeply rooted families and refugees from nearby wars. But the land is stressed by drought, fire, earthquakes, mining, foreign companies, and now blight.</p>
-          <p>By 2013, the Syrian Civil War next door is an apocalyptic black hole of human misery, driving millions across the border. Meanwhile, the CIA is using the area as a staging ground for Operation Timber Sycamore, a secret effort to supply anti-Assad rebels with weapons. As reporting now shows, these rebels included Sunni extremists – including al Qaeda affiliates and fighters who would go on to join ISIS.</p>
-        </div>
-        <div class="plate"><img src="/images/kv_plate_world.webp" alt="Engraved map of Europe, Africa and the Middle East, with an olive tree marking Hatay" loading="lazy" width="1280" height="720"></div>
+      <h2 class="heading reveal">Themes and&nbsp;Concepts</h2>
+      <div class="measure prose reveal">
+        <p>Hatay Province is the center of the world. Literally. It’s the geographic hinge point between three continents at the end of the silk road. And it’s been continuously inhabited for thousands of years, through the birth of countless civilizations and religions.</p>
+        <p>Its olive trees, some more than a millennium old, have witnessed everything. Tending to these groves are deeply rooted families and refugees from nearby wars. But the land is stressed by drought, fire, earthquakes, mining, foreign companies, and now blight.</p>
+        <p>By 2013, the Syrian Civil War next door is an apocalyptic black hole of human misery, driving millions across the border. Meanwhile, the CIA is using the area as a staging ground for Operation Timber Sycamore, a secret effort to supply anti-Assad rebels with weapons. As reporting now shows, these rebels included Sunni extremists – including al Qaeda affiliates and fighters who would go on to join ISIS.</p>
       </div>
-
       <div class="pair reveal">
         <div class="theme">
           <h3 class="sub">Cain and Abel</h3>
@@ -392,15 +373,12 @@
     </div>
   </section>
 
-  <!-- CLOSE -->
   <section class="close-sec">
-    <div class="wrap reveal">
-      <div class="end-tree"><img src="/images/kv_plate_roots.webp" alt="An olive tree with blood-red roots" loading="lazy" width="1280" height="720"></div>
-      <p class="c-title">KAN VATAN</p>
-      <p class="c-sub"><b>Blood</b> at the Roots</p>
+    <div class="wrap">
+      <div class="end-roots" aria-hidden="true"><img src="/images/kv_end_roots.webp" alt="" width="1600" height="651" loading="lazy" decoding="async"></div>
       <div class="quiet">
-        <a class="pill pill--go" href="mailto:mcoynegreen@gmail.com?subject=Pilot%20request%20%E2%80%94%20Kan%20Vatan">Request the Pilot</a>
-        <a class="pill pill--line" href="/turkiye">More Turkish Concepts</a>
+        <a class="go" href="mailto:mcoynegreen@gmail.com?subject=Pilot%20request%20%E2%80%94%20Kan%20Vatan">Request the Pilot</a>
+        <a class="link" href="/turkiye">More Turkish Concepts</a>
       </div>
     </div>
   </section>
@@ -410,36 +388,44 @@
     <p>&copy; 2026 Max Coyne-Green. All rights reserved.</p>
   </footer>
 
-  <!-- The deck plays over the page; it loads only when opened -->
   <div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-label="Kan Vatan: the story" hidden>
     <button class="x" type="button" id="closeDeck" aria-label="Close and return to the page"></button>
   </div>
 
   <script>
   {
-    // Nav scroll
-    const nav = document.querySelector('nav');
-    const onScroll = () => nav.classList.toggle('scrolled', window.scrollY > 80);
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const nav = document.querySelector('nav'), index = document.getElementById('index'), hero = document.querySelector('.hero');
+    const onScroll = () => {
+      nav.classList.toggle('scrolled', window.scrollY > 80);
+      index.classList.toggle('on', window.scrollY > hero.offsetHeight - 120);
+    };
     window.addEventListener('scroll', onScroll, {passive:true}); onScroll();
 
-    // Scroll reveal
-    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), {threshold:.1, rootMargin:'0px 0px -40px 0px'});
+    // Reveal
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting){ e.target.classList.add('visible'); io.unobserve(e.target); } }), {threshold:.08});
     document.querySelectorAll('.reveal').forEach(r => io.observe(r));
 
-    // Expanders: Series Overview, Full Cast
+    // Current section in the index
+    const links = [...index.querySelectorAll('a')];
+    const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('cur', l.dataset.sec === e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
+    ['story','why','characters','themes'].forEach(id => secIO.observe(document.getElementById(id)));
+
+    // Expanders
     function expander(btnId, panelId, scroll){
       const b = document.getElementById(btnId), p = document.getElementById(panelId);
+      const set = open => { b.setAttribute('aria-expanded', open); p.classList.toggle('open', open); };
       b.addEventListener('click', () => {
-        const open = b.getAttribute('aria-expanded') !== 'true';
-        b.setAttribute('aria-expanded', open); p.classList.toggle('open', open);
-        if (open && scroll) setTimeout(() => p.scrollIntoView({behavior:'smooth', block:'start'}), 140);
+        const open = b.getAttribute('aria-expanded') !== 'true'; set(open);
+        if (open && scroll) setTimeout(() => p.scrollIntoView({behavior: still ? 'auto' : 'smooth', block:'start'}), 140);
       });
+      return set;
     }
-    expander('storyBtn', 'story', true); expander('castBtn', 'cast', false);
+    const setStory = expander('storyBtn', 'story', true); expander('castBtn', 'cast', false);
+    index.querySelector('[data-sec="story"]').addEventListener('click', () => setStory(true));
 
-    // Hero loop: pause off-screen, respect reduced motion
-    const loop = document.querySelector('.tree video');
-    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // Hero loop: play only on screen
+    const loop = document.querySelector('.hero video');
     if (still){ loop.removeAttribute('autoplay'); loop.pause(); }
     else new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? loop.play().catch(()=>{}) : loop.pause())).observe(loop);
 

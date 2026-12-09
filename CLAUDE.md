@@ -23,7 +23,7 @@
 |-----|------|-------|
 | `/` | index.html | Homepage |
 | `/topfloor` | topfloor.html | Top Floor pitch |
-| `/kanvatan` | kanvatan.html | Kan Vatan pitch. Rebuilt 2026-12-09 to match the /kvintro deck: paper/ink/olive palette, Libre Caslon Text + Special Elite (Google Fonts) alongside Bebas nav and EB Garamond body. 'Explore the Story' plays /kvintro/ full screen in an iframe overlay that loads on click; it closes on ×, Escape, browser back, or a {kv:'close'} postMessage from the deck. Approved copy: Kan Vatan project doc claude/Kan_Vatan_Website_Copy_2026-12-09_v1.md. |
+| `/kanvatan` | kanvatan.html | Kan Vatan pitch. v3 (2026-12-09), aged-paper look; see "KAN VATAN PAGE (/kanvatan)" below. Approved copy: Kan Vatan project doc claude/Kan_Vatan_Website_Copy_2026-12-09_v1.md. |
 | `/about` | about.html | Career timeline |
 | `/tfgame` | tfgame.html | Top Floor game (hidden) |
 | `/meatspace` | meatspace.html | Meatspace |
@@ -48,6 +48,17 @@
 - The `_redirects` catch-all is not forced, so real files under `/kvintro/` are served normally; a missing file returns the homepage with status 200, so check content type, not just status.
 
 **HR standalone pages retired (2026-09-10):** `hr.html`, `hr-deep.html`, `hr-slideshow.html`, `hr-trailer.html`, `hr-watch.html` are gone — HR now lives entirely at hrthefilm.com. `_redirects` already 301s every one of their old routes (`/hr`, `/hr/deep`, `/hr/characters`, `/hr-short`, `/hr-trailer`, etc.) to the matching hrthefilm.com page, so old links/bookmarks still work. The Work dropdown's Human Resource link points straight at `https://hrthefilm.com` (external, `target="_blank"`) on every remaining page, skipping the redirect hop — same pattern index.html always used.
+
+---
+
+## KAN VATAN PAGE (/kanvatan) — v3, 2026-12-09
+
+- **Palette:** paper #cdc3ad, card #ddd5c3, ink #16130e, blood red #7e1610 (use sparingly). Nav and footer are ink on paper on this page only.
+- **Fonts:** EB Garamond (body), Libre Caslon Text (titles, names, headings), Special Elite (labels and buttons), Bebas (nav only). Libre Caslon and Special Elite load from Google Fonts.
+- **"Explore the Story"** opens /kvintro/ in a full-screen iframe overlay (loads on click; `m.html` on phones). It closes on Escape, browser back (`#story-deck`), or a postMessage `{kv:'close'}` from the deck (sent by the deck's ✕ `#exit` and "More on Kan Vatan"). The page's own ✕ (`#closeDeck`) is hidden by CSS (`.overlay .x{display:none}`, 2026-12-09) because on phones it sat on top of the deck's ✕; its click handler is still wired, so unhiding it is a one-line change. Note: `kvintro/m.html` does not forward Escape, so Escape only closes it when focus is on the page (the desktop deck does forward it).
+- **Section index bar** (Overview / Why Kan Vatan / Characters / Themes) is fixed and appears after the hero.
+- **Hero loop:** `images/kv_paper_loop.mp4` with `mix-blend-mode:multiply` (poster `kv_paper_poster.webp`). The closing image above "Request the Pilot" is `images/kv_end_roots.webp`. Section bands: `kv_band_world/grove/border.webp`. Portraits: `kv_stamp_*.webp`.
+- OG card: `images/og-kanvatan.jpg` (copied from `kvintro/og.jpg`, 1200x630).
 
 ---
 
@@ -90,9 +101,9 @@ When editing ANY page, verify these patterns match across all pages:
 
 **Type roles (added 2026-09-10):** Bebas Neue — name, nav links, eyebrows, captions, buttons/CTAs. EB Garamond roman — body text, loglines, bio, contact links, footer; italic reserved for taglines only. Project-page section headings (Story/Tone & Influences/Production Considerations/Context/etc.) — Garamond, uppercase, gold, matching across topfloor.html and kanvatan.html. Cinzel is used only for the Top Floor title itself — don't spread it elsewhere.
 
-**Fonts:** Bebas Neue (headings), EB Garamond (body). No exceptions except tfgame.html game UI. /kanvatan exception: Libre Caslon Text and Special Elite (from the deck). The gold Garamond project section-heading rule (Type roles) no longer applies to kanvatan.html.
+**Fonts:** Bebas Neue (headings), EB Garamond (body). No exceptions except tfgame.html game UI. /kanvatan exception: see "KAN VATAN PAGE". The gold Garamond project section-heading rule (Type roles) no longer applies to kanvatan.html.
 
-**Colors:** Base #0a0d10, gold #b8a472, text #e4e4e4, muted #6b7a88, border #1a1f28. /kanvatan exception: palette paper #e2dfd7, ink #1d1c20, olive #304e2c, red #a3201b; nav and footer in ink on paper on this page only. Page-specific: turkiye #c47a5a, artci #8B7355, altindamarlari #B8860B, losingreality #2A7B9B.
+**Colors:** Base #0a0d10, gold #b8a472, text #e4e4e4, muted #6b7a88, border #1a1f28. /kanvatan has its own palette (see "KAN VATAN PAGE"). Page-specific: turkiye #c47a5a, artci #8B7355, altindamarlari #B8860B, losingreality #2A7B9B.
 
 ---
 

@@ -1,5 +1,11 @@
 # Kan Vatan deck: change log
 
+## 2026-12-09: v17 (mostly phone)
+
+- Phone: small arrows replace the Back/Next pills; tap the left third of the screen to go back and anywhere else to go forward. Larger cast cards. The picture starts below the notch. "Operation Timber Sycamore" gets its own line.
+- Desktop: "Operation Timber Sycamore" never splits across lines. Next and → never skip words. While a page still has lines to come, they reveal the next one (the video jumps to where that line's move begins). Once all lines are up, they turn the page. The desktop clips carry a keyframe at each line so the jump is instant.
+- /kanvatan (`kanvatan.html`, same deploy): the page's own ✕ is hidden while the deck overlay is open, so only the deck's ✕ shows. The overlay closes from the deck's ✕ and "More on Kan Vatan" (`{kv:'close'}`), Escape on desktop, or browser back.
+
 ## 2026-12-09: v16 deployed (`index.html` and `m.html` only)
 
 - Exit ✕ in the top-right corner on every page (`id="exit"`): goes to https://coyne-green.com/kanvatan, or posts `{kv:'close'}` when embedded. Phone Back and Next are 46px tall. Phone lines come in earlier. The desktop progress bar works from the keyboard.

@@ -1,5 +1,13 @@
 # Kan Vatan deck: change log
 
+## 2026-12-09: v16 deployed (`index.html` and `m.html` only)
+
+- Exit ✕ in the top-right corner on every page (`id="exit"`): goes to https://coyne-green.com/kanvatan, or posts `{kv:'close'}` when embedded. Phone Back and Next are 46px tall. Phone lines come in earlier. The desktop progress bar works from the keyboard.
+
+## 2026-12-09: v15 deployed
+
+- Red circles on "foreign wolves". The family's faces appear on the tree and dissolve into it before the title. No black dip or crack sound before the title. No "Explore the pilot" button. The camera moves through Abe's Syria pages. End page reads "Request the pilot", and "More on Kan Vatan" links to https://coyne-green.com/kanvatan. Includes the Web Audio music.
+
 ## 2026-12-08: upright phone build (current)
 
 - `index.html`: widescreen deck for laptops and sideways phones. Upright phones are sent to `m.html`.

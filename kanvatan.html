@@ -469,6 +469,8 @@
     }
     body.kv-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
     .overlay.kv-own-x .x{display:none}
+    /* kv-cast-1col: Supporting Characters is always one column */
+    #cast .cast{display:grid!important;grid-template-columns:minmax(0,1fr)!important;column-count:auto!important;columns:auto!important}
 </style>
 </head>
 <body>

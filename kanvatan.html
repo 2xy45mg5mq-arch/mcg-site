@@ -204,7 +204,250 @@
       .x{top:calc(env(safe-area-inset-top) + 26px);right:calc(env(safe-area-inset-right) + 10px);width:44px;height:44px}
     }
     @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}.reveal{opacity:1!important;transform:none!important}}
-  </style>
+  /* Dec 15: master-bible text, folded */
+    .comp{font-style:italic}
+    .engine.first{margin-top:0;padding-top:0;border-top:0}
+    .themes-list{margin-top:clamp(40px,6vw,56px)}
+    .themes-list .name{font-size:1.15rem}
+
+    .em{font-weight:600;color:var(--ink)}
+    .note.in-card{margin-top:14px}
+    .note.in-card summary{margin:0}
+    .note.in-card .note-body{padding-top:14px}
+    .note.in-card .note-body p{font-size:inherit}
+    .h-gap{margin-top:clamp(40px,6vw,60px)}
+    .intro{font-style:italic}
+    .eps{margin-top:22px;border-top:1px solid var(--hair)}
+    .ep{border-bottom:1px solid var(--hair)}
+    .ep summary{list-style:none;display:flex;align-items:baseline;gap:14px;min-height:52px;padding:14px 0;cursor:pointer}
+    .ep summary::-webkit-details-marker{display:none}
+    .ep .num{width:2em;flex:none}
+    .ep .name{margin:0;font-size:1.1rem}
+    .ep .en{color:var(--dim);font-size:1.02rem;flex:1}
+    .ep .chev{align-self:center;flex:none}
+    .ep[open] .chev{transform:translateY(1px) rotate(-135deg)}
+    .ep .prose{padding:0 0 22px}
+    .ep .prose p{font-size:1.1rem}
+    .q2{font-family:'Libre Caslon Text',Georgia,serif;color:var(--ink);font-size:1.15rem!important;margin-top:22px}
+    .eplink{display:flex;align-items:baseline;gap:14px;min-height:52px;padding:14px 0;text-decoration:none;border-bottom:1px solid var(--hair)}
+    .eplink .jump{align-self:center;color:var(--dim);font-size:.95rem}
+    .eplink:hover .name{text-decoration:underline}
+    .list-h{margin:36px 0 0}
+    .themes-list .list-h:first-child{margin-top:0}
+    .note>summary{width:fit-content;max-width:100%;text-align:center;line-height:1.7}
+    .note.in-card>summary{text-align:left}
+    .h-themes{margin-top:clamp(64px,9vw,100px)}
+    .th-h{font-family:'EB Garamond',Georgia,serif;font-weight:500;font-size:clamp(1.35rem,2.2vw,1.6rem);color:var(--ink);line-height:1.3;margin:40px 0 14px}
+    .themes-body>.th-h:first-child,.note-body>.th-h:first-child{margin-top:0}
+    .note-body .th-h{font-size:1.25rem;margin:28px 0 10px}
+    /* Dec 15 v13: stronger hierarchy */
+    :root{--olive:#3d4a22}
+    body{color:rgba(22,19,14,.94)}
+    .heading{font-size:clamp(1.6rem,3.2vw,2.3rem);letter-spacing:.22em;margin-right:-.22em;line-height:1.2}
+    .heading::after{content:'';display:block;width:56px;height:2px;background:var(--red);margin:18px auto 0}
+    .sub,.th-h{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;color:var(--red)}
+    .sub{font-size:1.05rem;letter-spacing:.16em}
+    .th-h{font-size:clamp(1.4rem,2.4vw,1.75rem);letter-spacing:0}
+    .note-body .th-h{font-size:1.3rem}
+    .intro-big{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3.1vw,2.25rem);line-height:1.28;color:var(--ink);margin-bottom:28px;text-wrap:pretty}
+    .intro-big .ib-1{color:var(--red)}
+    .nm{font-weight:600;color:var(--olive)}
+    .file .name,.cast .name{text-transform:none;letter-spacing:.02em;font-weight:700}
+    .file .name{font-size:1.5rem}
+    .cast .name{font-size:1.2rem}
+    a.ext{color:inherit;text-decoration:underline;text-decoration-color:var(--red);text-decoration-thickness:1.5px;text-underline-offset:3px}
+    a.ext:hover{color:var(--red)}
+    .lead-line{color:var(--ink)}
+    .writer-note{margin-bottom:44px}
+    .writer-note .note{margin-top:0}
+    .writer-note{text-align:left}
+    .writer-note .note>summary{margin:0}
+  
+    /* Dec 15: reverse funnel graphic */
+    .funnel{margin:56px auto 8px;max-width:560px}
+    .funnel--cast{margin:-10px auto clamp(36px,5vw,56px)}
+    .fn-people{display:grid;grid-template-columns:repeat(3,1fr);text-align:center}
+    .fn-p{display:flex;flex-direction:column;align-items:center;gap:4px}
+    .fn-face{width:clamp(64px,13vw,92px);height:clamp(64px,13vw,92px);border-radius:50%;object-fit:cover;border:2px solid var(--ink);box-shadow:0 0 0 4px #e8e1d0;background:#e8e1d0;margin-bottom:8px}
+    .fn-name{font-family:'Special Elite',monospace;font-size:clamp(1rem,2.2vw,1.2rem);color:var(--ink);letter-spacing:.04em}
+    .fn-place{font-family:'Special Elite',monospace;font-size:clamp(.68rem,1.5vw,.8rem);letter-spacing:.16em;text-transform:uppercase;color:var(--dim)}
+    .fn-stage{position:relative;aspect-ratio:300/230;margin-top:10px}
+    .fn-stage img{position:absolute;left:15%;bottom:0;width:70%;height:auto}
+    .fn-stage svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+    .fn-stage path{fill:none;vector-effect:non-scaling-stroke}
+
+    .note-body .funnel{margin:40px auto 10px}
+
+    .motif{display:flex;justify-content:center;padding:clamp(18px,3vw,30px) 0 0}
+    .motif img{width:clamp(180px,30vw,280px);height:auto;mix-blend-mode:multiply}
+
+    .note>summary.dd-big{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(1.4rem,2.4vw,1.75rem);letter-spacing:0;text-transform:none;color:var(--ink);gap:16px;margin:44px 0 0;padding-bottom:8px;border-bottom:2px solid var(--red);text-align:left}
+    .note>summary.dd-big .chev{width:11px;height:11px;border-width:0 2px 2px 0;color:var(--red)}
+
+    /* v21: one system. See design-standards/Kan_Vatan_Design_Standards_v1.md */
+    .sub{font-size:clamp(1.4rem,2.4vw,1.75rem);letter-spacing:0;text-transform:none;line-height:1.3;margin-bottom:14px}
+    .prose p.q2,.q2{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(1.25rem,2vw,1.4rem)!important;line-height:1.42!important;color:var(--ink);margin-top:28px;text-wrap:balance}
+    .prose p.q2:not(:last-child){margin-bottom:28px}
+    .themes-body .th-h{margin-top:52px}
+    .themes-body>.th-h:first-child{margin-top:0}
+    /* levels: three strata, always visible */
+    .levels{margin-top:34px}
+    .levels .lv{margin:0;padding:15px 0;border-top:1px solid var(--hair)}
+    .levels .lv:last-of-type{border-bottom:1px solid var(--hair);margin-bottom:20px}
+    .levels>p:first-child{margin-bottom:16px}
+    /* the one dropdown: label left, ink ring right, red rule under */
+    .fold{margin-top:clamp(30px,4.5vw,42px)}
+    .bar{display:flex;align-items:center;justify-content:space-between;gap:20px;width:100%;margin:0;padding:6px 0 14px;background:none;border:0;border-bottom:2px solid var(--red);border-radius:0;font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(1.4rem,2.4vw,1.75rem);line-height:1.3;letter-spacing:0;color:var(--ink);text-align:left;cursor:pointer;list-style:none}
+    .bar::-webkit-details-marker{display:none}
+    .ring{flex:none;display:grid;place-items:center;width:38px;height:38px;border:1px solid rgba(22,19,14,.5);border-radius:50%;transition:background .2s,border-color .2s}
+    .bar:hover .ring{border-color:var(--ink);background:rgba(22,19,14,.07)}
+    .ring .chev{width:8px;height:8px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:translateY(-2px) rotate(45deg)}
+    .fold[open]>.bar .chev,.bar[aria-expanded="true"] .chev{transform:translateY(2px) rotate(-135deg)}
+    .fold>.note-body{padding-top:30px}
+    /* characters: the tree is the way in */
+    .leads{display:grid;grid-template-columns:minmax(0,440px) minmax(0,1fr);gap:clamp(36px,6vw,84px);align-items:center;max-width:1000px;margin:0 auto}
+    .leads .funnel{margin:0;max-width:none;width:100%}
+    [data-c="kaan"]{--c:#16130e}[data-c="sezen"]{--c:#3d4a22}[data-c="abe"]{--c:#7e1610}
+    button.fn-p{background:none;border:0;border-radius:0;padding:6px 0;font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .fn-face{transition:opacity .25s,box-shadow .25s}
+    .fn-name{padding-bottom:3px;border-bottom:1px solid rgba(22,19,14,.4);transition:border-color .25s}
+    .fn-place{margin-top:4px}
+    .js .fn-p[aria-selected="false"] .fn-face{opacity:.6}
+    .js .fn-p[aria-selected="false"]:hover .fn-face{opacity:1}
+    .fn-p:hover .fn-name{border-bottom-color:var(--ink)}
+    .fn-p[aria-selected="true"] .fn-face{border-color:var(--c);box-shadow:0 0 0 4px #e8e1d0,0 0 0 6px var(--c)}
+    .fn-p[aria-selected="true"] .fn-name{border-bottom:2px solid var(--c);padding-bottom:2px}
+    .fn-stage path{transition:opacity .3s,stroke-width .3s}
+    .js .fn-stage path{opacity:.4}
+    .js .fn-stage path.on{opacity:1;stroke-width:3}
+    .lead{border-top:3px solid var(--c);padding-top:22px}
+    .lead+.lead{margin-top:40px}
+    .js .lead-panels{display:grid}
+    .js .lead{grid-area:1/1;margin-top:0;visibility:hidden;opacity:0;transition:opacity .35s ease,visibility 0s linear .35s}
+    .js .lead.on{visibility:visible;opacity:1;transition:opacity .35s ease}
+    .lead .label{display:block;margin-bottom:8px}
+    .lead .name{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:clamp(1.7rem,3vw,2.2rem);letter-spacing:0;text-transform:none;line-height:1.15;margin-bottom:16px}
+    .lead .age{font-weight:400;font-size:.62em;color:var(--dim);letter-spacing:.02em}
+    .lead p{font-size:1.2rem;line-height:1.62;text-wrap:pretty}
+    .cast-toggle{margin-top:clamp(44px,6vw,64px);text-align:left}
+    .cast-block{margin-top:0;padding-top:30px;border-top:0}
+    .cast{grid-template-columns:1fr;gap:0}
+    .cast article{padding:22px 0;border-bottom:1px solid var(--hair)}
+    .cast article:first-child{padding-top:0}
+    .cast article:last-child{border-bottom:0;padding-bottom:0}
+    .cast .name{font-size:1.3rem;margin-bottom:8px}
+    .cast .age{font-weight:400;font-size:.8em}
+    .cast p{font-size:1.1rem;line-height:1.6}
+    /* close */
+    .close-sec .heading{margin-top:clamp(8px,2vw,20px)}
+    .writer-note{text-align:left;margin-bottom:clamp(44px,6vw,60px)}
+    .quiet{gap:26px}
+    .quiet-links{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 40px}
+    @media(max-width:860px){.leads{grid-template-columns:1fr;max-width:560px;gap:26px}.lead p{font-size:1.17rem;line-height:1.58}}
+    @media(max-width:600px){.bar{padding-bottom:12px}.ring{width:34px;height:34px}}
+    .ep .name,.eplink .name{font-family:'Libre Caslon Text',Georgia,serif;font-weight:700;font-size:1.15rem;letter-spacing:0;text-transform:none}
+    .ep .en{font-style:italic}
+    /* v21 review round 1 */
+    .leads{grid-template-columns:minmax(0,500px) minmax(0,1fr);gap:clamp(36px,5vw,64px);align-items:start;max-width:1004px}
+    .lead-panels{padding-top:6px}
+    .js .fn-stage path{opacity:.6}
+    .fold .note-body .th-h{font-size:clamp(1.4rem,2.4vw,1.75rem);margin:44px 0 14px}
+    .fold .note-body>.th-h:first-child{margin-top:0}
+    .fold .note-body{padding-top:40px}
+    .ep .num{letter-spacing:0}
+    .eps .ep:last-child{border-bottom:0}
+    .heading{text-wrap:balance}
+    .end-roots{margin-bottom:clamp(56px,8vw,96px)}
+    .story-inner{padding-top:clamp(28px,4vw,40px)}
+    .levels>p.q2:last-child{margin-top:24px}
+    @media(max-width:860px){.leads{grid-template-columns:1fr;max-width:560px;gap:22px}.lead-panels{padding-top:0}.fn-stage{aspect-ratio:300/150}.fn-stage img{left:27%;width:46%}}
+    @media(max-width:600px){.end-roots{margin-bottom:56px}}
+
+    /* v22: character carousel, smaller tree, one body size */
+    .leads{grid-template-columns:minmax(0,440px) minmax(0,1fr);max-width:960px;align-items:start}
+    .funnel--cast{position:relative;padding:0 50px}
+    .fn-arrow{position:absolute;top:calc(6px + clamp(32px,6.5vw,46px));transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(22,19,14,.5);background:var(--paper);color:var(--ink);display:grid;place-items:center;cursor:pointer;padding:0;transition:background .2s,border-color .2s,opacity .2s;z-index:2}
+    .fn-arrow.prev{left:0}.fn-arrow.next{right:0}
+    @media(hover:hover){.fn-arrow:hover:not(:disabled){border-color:var(--ink);background:rgba(22,19,14,.07)}}
+    .fn-arrow:disabled{opacity:.25;cursor:default}
+    .fn-arrow .chev{width:9px;height:9px;border-right:2px solid currentColor;border-bottom:2px solid currentColor}
+    .fn-arrow.prev .chev{transform:translateX(2px) rotate(135deg)}
+    .fn-arrow.next .chev{transform:translateX(-2px) rotate(-45deg)}
+    .fn-stage{aspect-ratio:300/200;margin-top:6px}
+    .fn-stage svg{z-index:0}
+    .fn-stage img{z-index:1;left:26%;width:48%}
+    .js .fn-p .fn-face{cursor:pointer}
+    .js .lead{transform:translateX(var(--from,18px));transition:opacity .35s ease,transform .35s ease,visibility 0s linear .35s}
+    .js .lead.on{transform:none;transition:opacity .35s ease,transform .35s ease}
+    .lead-pager{display:none}
+    @media(max-width:860px){
+      .leads{grid-template-columns:1fr;max-width:560px;gap:18px}
+      .fn-stage{aspect-ratio:300/130}
+      .fn-stage img{left:30%;width:40%}
+      .js .lead-pager{display:flex;justify-content:space-between;gap:16px;margin-top:26px;border-top:1px solid var(--hair);padding-top:4px}
+      .pg{display:inline-flex;align-items:center;gap:12px;min-height:48px;padding:0 2px;background:none;border:0;font-family:'Special Elite','Courier New',monospace;font-size:1.05rem;color:var(--ink);cursor:pointer}
+      .pg.next{margin-left:auto}
+      .pg .chev{width:8px;height:8px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor}
+      .pg.prev .chev{transform:rotate(135deg)}.pg.next .chev{transform:rotate(-45deg)}
+      .pg[hidden]{display:none}
+    }
+    @media(max-width:600px){
+      .funnel--cast{padding:0 38px}
+      .fn-arrow{width:34px;height:34px}
+      .fn-place{letter-spacing:.1em}
+    }
+    .prose p,.lead p,.cast p,.ep .prose p{text-wrap:wrap}
+    .index-fade{display:none}
+    @media(max-width:600px){
+      .index-fade{display:block;position:fixed;right:0;top:53px;z-index:100;width:56px;height:41px;pointer-events:none;background:linear-gradient(to right,rgba(205,195,173,0),rgba(205,195,173,.97) 70%);opacity:0;transition:opacity .35s ease}
+      .index.on+.index-fade{opacity:1}
+      .index.at-end+.index-fade{opacity:0}
+    }
+    /* v22 review fixes */
+    .band--grove img{-webkit-mask-image:radial-gradient(ellipse 46% 52% at 57% 56%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 46% 52% at 57% 56%,#000 30%,transparent 100%)}
+    @media(min-width:861px){.leads{grid-template-columns:minmax(0,480px) minmax(0,1fr)}}
+    .fn-stage{aspect-ratio:300/200!important}
+    .fn-stage img{left:24%!important;width:52%!important}
+    #pilot{padding-top:clamp(24px,4vw,48px)}
+    .index-fade.l{right:auto;left:0;background:linear-gradient(to left,rgba(205,195,173,0),rgba(205,195,173,.97) 70%)}
+    @media(max-width:600px){
+      .index.on~.index-fade.l{opacity:0}
+      .index.on.not-start~.index-fade.l{opacity:1}
+      .funnel--cast{padding:0 44px}
+      .fn-arrow{width:40px;height:40px}
+      .band--grove{height:240px}
+      .band--grove img{width:220%;max-width:none;margin-left:-76%;-webkit-mask-image:radial-gradient(ellipse 14.5% 50% at 57.3% 54%,#000 62%,transparent 82%);mask-image:radial-gradient(ellipse 14.5% 50% at 57.3% 54%,#000 62%,transparent 82%)}
+      .js .lead-pager{margin-top:14px}
+      .cast-toggle{margin-top:32px}
+    }
+    @media(max-width:359px){
+      .fn-face{width:54px;height:54px}
+      .funnel--cast{padding:0 42px}
+    }
+    /* v23 */
+    #season{padding-top:clamp(24px,4vw,48px)}
+    .sub.later{margin-top:clamp(44px,6vw,56px)}
+    .writer-note .sig{text-align:center;margin-top:34px}
+    /* "So why do they succeed everywhere but America?" (replaces the old .why-q, .qbtn and .why-dd rules) */
+    .whyq{margin-top:44px}
+    .whyq-line{font-family:'Libre Caslon Text',Georgia,serif;font-weight:400;font-size:clamp(1.6rem,3.1vw,1.75rem);line-height:1.28;color:var(--ink);margin:0}
+    .whyq-btn{display:block;width:100%;margin:0;padding:0;background:none;border:0;border-radius:0;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+    .whyq-txt{display:block;text-wrap:balance}
+    @media(min-width:700px){.whyq-txt{white-space:nowrap}}
+    .whyq-bar{display:flex;align-items:center;gap:14px;min-height:44px;margin-top:10px}
+    .whyq-bar::before{content:'';flex:1;height:2px;background:var(--red)}
+    .whyq-bar .chev{transition:transform .3s}
+    .whyq-btn[aria-expanded="true"] .chev{transform:translateY(2px) rotate(-135deg)}
+    .whyq-btn:hover .ring{border-color:var(--ink);background:rgba(22,19,14,.07)}
+    .whyq-ans{display:grid;grid-template-rows:1fr}
+    .whyq-ans>div{overflow:hidden;min-height:0}
+    .whyq-in{padding-top:22px}
+    html:not(.whyq-js) .whyq-bar .ring{display:none}
+    .whyq-js .whyq-ans{grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .55s ease,visibility 0s .55s}
+    .whyq-js .whyq-ans.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s ease}
+    .whyq-js .whyq-ans.done>div{overflow:visible}
+    @media print{.whyq-ans{grid-template-rows:1fr!important;visibility:visible!important}.whyq-bar .ring{display:none}}
+</style>
 </head>
 <body>
 
@@ -232,8 +475,11 @@
     <a href="#story" data-sec="story">Overview</a>
     <a href="#why" data-sec="why">Why Kan Vatan</a>
     <a href="#characters" data-sec="characters">Characters</a>
+    <a href="#pilot" data-sec="pilot">Pilot</a>
+    <a href="#season" data-sec="season">Season One</a>
     <a href="#themes" data-sec="themes">Themes</a>
   </div>
+  <div class="index-fade" aria-hidden="true"></div><div class="index-fade l" aria-hidden="true"></div>
 
   <main>
   <header class="hero" id="top">
@@ -252,134 +498,212 @@
     <div>
       <div class="wrap story-inner">
         <div class="measure prose">
-          <p class="dateline label">Hatay Province, 2013.</p>
-          <p>The Yılmaz family has farmed their olive grove for seven generations. Now a blight is killing the ancient trees. But Davut, the aging patriarch, is lost to dementia. And his son Kaan is lost to his finance career in Manhattan. The family’s future depends on the daughter, Sezen.</p>
-          <p>When an American agribusiness claims to have a cure, Sezen signs a contract behind her father’s back. Kaan, meanwhile, trades on the inside information about the firm’s secret new product — losing his job and visa. On his way back to Turkey for the first time in years, the enraged older brother reveals Sezen’s secret deal to Davut, driving the old man to the edge.</p>
-          <p>Across the border in Syria, a CIA asset named Abe discovers the horrific nature of his mission. He kills his handler and escapes back over the mountains into Turkey. With the CIA now hunting the rogue agent, Abe disguises himself as a Syrian migrant and finds work on an ailing olive grove in Hatay.</p>
-          <p>By the time Sezen and Kaan learn the true identity of their new laborer, they realize they need his help defending the land against threats on every side: the foreign company, the CIA, and even their own&nbsp;family.</p>
+          <p class="dateline label">HATAY PROVINCE, 2013.</p>
+          <p>A desperate Turkish olive grower must save her family's trees from a vicious blight.</p>
+          <p>But threats are rising all around her. After 10 years in New York, her brother is returning home with plans of his own. And a rogue American spy, fleeing the chaos in Syria, is hiding out on their land.</p>
+          <p>To save the grove, she’ll need to use them both…<br>…if they don’t kill each other first.</p>
           <div class="engine">
             <h3 class="sub">The Engine</h3>
-            <p>Every episode, something from outside comes for the grove: the foreign company, the CIA, Turkish intelligence, the war across the border, the Karahans next door.</p>
-            <p>To fight it, Sezen has to lean on one of the two men on her land. Kaan fights with deals, law and foreign money. Abe fights with blood. Whichever she chooses, the land responds, the other man resents it, and someone pays the price.</p>
-            <p>Season one runs from the end of summer to the olive harvest of 2013. Can Sezen keep them all together and save the trees before&nbsp;harvest?</p>
+            <p>Every week, something from outside comes for the grove: Terrasource, the CIA, Turkish intelligence, the Karahans next door, the war across the border.</p><p>To fight it, Sezen has to lean on one of the two men on her land. Kaan fights with deals, law and foreign money. Abe fights with blood. Whichever she chooses, the land responds, the other man resents it, and someone pays the price.</p><p>Can Sezen keep them all together and save the trees before harvest?</p>
           </div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><img src="/images/kv_divider_roots.webp" alt="" loading="lazy" width="1600" height="189"></div>
+  <div class="band" aria-hidden="true"><img src="images/kv_band_world.webp" alt="" loading="lazy" width="1280" height="720"></div>
 
   <section class="section" id="why">
     <div class="wrap">
       <div class="measure reveal">
-        <p class="lead-line">Türkiye exports more scripted TV than any country on earth, except for the US and the&nbsp;UK.</p>
+        <h2 class="intro-big">Türkiye <span class="ib-1">exports more scripted television</span> than any country on earth, except for the US and the UK.</h2>
         <div class="prose">
-          <p>Its dramas, known as dizi, are consumed feverishly in major markets from Brazil to India. But they’ve struggled to gain a foothold with American audiences. This isn’t about taste or style. In fact, many popular Turkish shows are conceptually similar to successful series like Yellowstone. Multi-generational families defined by location-specific, timeless occupations navigate neo-western story arcs with personal, political, naturalistic, and even mythical stakes. So why do they succeed everywhere but America?</p>
-          <p>The answer is that American audiences typically disfavor subtitle-heavy shows. That’s why, following the model of international co-productions like Narcos and Shōgun, the characters of Kan Vatan regularly speak in English for realistic, narrative-driven purposes.</p>
+          <p>Its dramas, known as <em>dizi</em>, are consumed feverishly in major markets from Brazil to India. But they’ve struggled to gain a foothold in America. This isn’t about taste or style. In fact, many popular Turkish shows are conceptually similar to successful series like <em>Yellowstone</em>. Multi-generational families defined by location-specific, timeless occupations navigate neo-western story arcs with personal, political, naturalistic, and even mythical stakes.</p></div>
+        <div class="whyq">
+          <h3 class="whyq-line"><button class="whyq-btn" type="button" aria-expanded="false" aria-controls="whyAns"><span class="whyq-txt">So why do they succeed everywhere but&nbsp;America?</span><span class="whyq-bar" aria-hidden="true"><span class="ring"><span class="chev"></span></span></span></button></h3>
+          <div class="whyq-ans" id="whyAns"><div><div class="whyq-in prose"><p>The answer is that American audiences typically disfavor subtitle-heavy shows. That’s why, following the model of international co-productions like <em>Narcos</em> and <em>Shōgun</em>, the characters of <em>Kan Vatan</em> <b class="em">regularly speak in English for realistic, narrative-driven purposes</b>.</p><p>First, the central Yılmaz family is fractured by globalization. While the daughter, Sezen, tends their olive grove in southeastern Türkiye, her brother Kaan trades at a hedge fund in New York until his own greed forces him back home. Second, the series is set in 2013 at the height of the Syrian Civil War and based on documented events. A few miles away from the Yılmaz grove, the <b class="em">CIA’s <a class="ext" href="https://en.wikipedia.org/wiki/Timber_Sycamore" target="_blank" rel="noopener">Operation Timber Sycamore</a></b> is sending weapons across the border to dangerous rebel groups. When Abe, the American man responsible for the deliveries, defies his handlers, he becomes a fugitive – disguising himself as a refugee seeking work on local olive groves – bringing him onto the Yılmaz land.</p><p>The pilot, structured as a <b class="em">reverse funnel</b>, ends with these three characters converging on the dying grove in a web of deceits and conflicts that will propel multiple seasons of story.</p><div class="motif" aria-hidden="true"><img src="images/kv_tree_roots.webp" alt="" loading="lazy" width="557" height="463"></div></div></div></div>
         </div>
-        <details class="note">
-          <summary class="link">A Note from the Writer <span class="chev" aria-hidden="true"></span></summary>
+      </div>
+    </div>
+  </section>
+
+  <script>(function(){var w=document.querySelector('.whyq');if(!w)return;var b=w.querySelector('.whyq-btn'),a=document.getElementById('whyAns');document.documentElement.classList.add('whyq-js');function set(o){a.classList.remove('done');a.classList.toggle('open',o);b.setAttribute('aria-expanded',o?'true':'false');if('inert' in a)a.inert=!o;if(o)setTimeout(function(){if(a.classList.contains('open'))a.classList.add('done');},650);}set(false);b.addEventListener('click',function(){set(!a.classList.contains('open'));});})();</script>
+
+  <section class="section" id="characters">
+    <div class="wrap">
+      <h2 class="heading reveal">The Characters</h2>
+      <div class="leads reveal" id="leads">
+        <figure class="funnel funnel--cast">
+          <button class="fn-arrow prev" type="button" aria-label="Previous character"><span class="chev" aria-hidden="true"></span></button>
+          <button class="fn-arrow next" type="button" aria-label="Next character"><span class="chev" aria-hidden="true"></span></button>
+          <div class="fn-people" role="tablist" aria-label="Principal characters">
+            <button class="fn-p" type="button" role="tab" id="tab-kaan" aria-controls="lead-kaan" aria-selected="false" data-c="kaan"><img class="fn-face" src="images/kv_head_kaan.webp" alt="" width="252" height="228"><span class="fn-name">Kaan</span><span class="fn-place">New York</span></button>
+            <button class="fn-p" type="button" role="tab" id="tab-sezen" aria-controls="lead-sezen" aria-selected="true" data-c="sezen"><img class="fn-face" src="images/kv_head_sezen.webp" alt="" width="252" height="228"><span class="fn-name">Sezen</span><span class="fn-place">Hatay</span></button>
+            <button class="fn-p" type="button" role="tab" id="tab-abe" aria-controls="lead-abe" aria-selected="false" data-c="abe"><img class="fn-face" src="images/kv_head_abe.webp" alt="" width="252" height="228"><span class="fn-name">Abe</span><span class="fn-place">Syria</span></button>
+          </div>
+          <div class="fn-stage" aria-hidden="true">
+            <svg viewBox="0 0 300 200" preserveAspectRatio="none">
+              <path data-c="kaan" d="M50,0 C50,84 140,104 150,164" stroke="#16130e" stroke-width="1.6"/>
+              <path data-c="sezen" class="on" d="M150,0 C150,60 150,120 150,164" stroke="#3d4a22" stroke-width="1.6"/>
+              <path data-c="abe" d="M250,0 C250,84 160,104 150,164" stroke="#7e1610" stroke-width="1.6"/>
+            </svg>
+            <img src="images/kv_funnel_tree.webp" alt="" width="620" height="490">
+          </div>
+        </figure>
+        <div class="lead-panels">
+          <article class="lead on" id="lead-sezen" role="tabpanel" aria-labelledby="tab-sezen" data-c="sezen">
+            <span class="label">The Daughter Who Stayed</span>
+            <h3 class="name">Sezen Yılmaz <span class="age">(30)</span></h3>
+            <p>When her father got sick, Sezen gave up her studies in America to manage the family’s grove. But that will never be enough for him. He’s still waiting for her older brother to return home. Now, with blight infecting the grove, Sezen is done asking for permission. She’ll do whatever it takes to save the trees – even if it means betraying her own family. And with her father standing in the way of a possible cure for the blight, that’s exactly what she’ll do.</p>
+          </article>
+          <article class="lead" id="lead-kaan" role="tabpanel" aria-labelledby="tab-kaan" data-c="kaan">
+            <span class="label">The Prodigal Son</span>
+            <h3 class="name">Kaan Yılmaz <span class="age">(34)</span></h3>
+            <p>Ten years ago, Kaan left Hatay for Wall Street and swore he'd never return to the grove – not even when his mother died. But when a series of deceptions leads to his termination, Kaan is coming back to claim his birthright whether his sister likes it or not.</p>
+          </article>
+          <article class="lead" id="lead-abe" role="tabpanel" aria-labelledby="tab-abe" data-c="abe">
+            <span class="label">The Nomad</span>
+            <h3 class="name">Abe <span class="age">(38)</span></h3>
+            <p>After a tragedy led to his imprisonment in Iraq, the CIA gives Abe (call sign: <span class="nm">Coyote</span>) another chance to serve his country. But when he discovers the true nature of his secret mission in Syria, he betrays his handler and escapes across the border into Hatay. Now being hunted by the CIA, Abe poses as a refugee laborer and takes work on the Yilmaz grove. There, he clashes with Kaan. But Sezen soon realizes the value of his violence.</p>
+          </article>
+        </div>
+        <div class="lead-pager" aria-label="Characters">
+          <button class="pg prev" type="button"><span class="chev" aria-hidden="true"></span><span class="pg-n"></span></button>
+          <button class="pg next" type="button"><span class="pg-n"></span><span class="chev" aria-hidden="true"></span></button>
+        </div>
+      </div>
+      <script>(function(){
+  var root=document.getElementById('leads');if(!root)return;document.documentElement.classList.add('js');
+  var tabs=[].slice.call(root.querySelectorAll('[role=tab]')),order=tabs.map(function(t){return t.dataset.c;});
+  var names={};tabs.forEach(function(t){names[t.dataset.c]=t.querySelector('.fn-name').textContent;});
+  var cur='sezen',panels=root.querySelector('.lead-panels');
+  var aPrev=root.querySelector('.fn-arrow.prev'),aNext=root.querySelector('.fn-arrow.next');
+  var pPrev=root.querySelector('.pg.prev'),pNext=root.querySelector('.pg.next');
+  function pick(k,focus,keepDir){
+    if(!keepDir){var dir=order.indexOf(k)-order.indexOf(cur);root.style.setProperty('--from',(dir<0?-18:18)+'px');}cur=k;
+    tabs.forEach(function(t){var on=t.dataset.c===k;t.setAttribute('aria-selected',on?'true':'false');t.tabIndex=on?0:-1;if(on&&focus)t.focus();});
+    root.querySelectorAll('.lead').forEach(function(p){p.classList.toggle('on',p.dataset.c===k);});
+    root.querySelectorAll('.fn-stage path').forEach(function(p){p.classList.toggle('on',p.dataset.c===k);});
+    var n=order.length,i=order.indexOf(k),pv=order[(i-1+n)%n],nx=order[(i+1)%n];
+    pPrev.querySelector('.pg-n').textContent=names[pv];pNext.querySelector('.pg-n').textContent=names[nx];
+  }
+  function step(d,fromBottom){var n=order.length,i=(order.indexOf(cur)+d+n)%n;root.style.setProperty('--from',(d<0?-18:18)+'px');pick(order[i],false,true);
+    if(fromBottom){var r=root.getBoundingClientRect();if(r.top<0)window.scrollBy({top:r.top-130,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});}}
+  tabs.forEach(function(t,i){t.addEventListener('click',function(){pick(t.dataset.c);});
+    t.addEventListener('keydown',function(e){var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0;if(!d)return;e.preventDefault();pick(order[(i+d+tabs.length)%tabs.length],true);});});
+  aPrev.addEventListener('click',function(){step(-1);});aNext.addEventListener('click',function(){step(1);});
+  pPrev.addEventListener('click',function(){step(-1,true);});pNext.addEventListener('click',function(){step(1,true);});
+  var x0=null,y0=0;
+  panels.addEventListener('touchstart',function(e){x0=e.touches[0].clientX;y0=e.touches[0].clientY;},{passive:true});
+  panels.addEventListener('touchend',function(e){if(x0===null)return;var dx=e.changedTouches[0].clientX-x0,dy=e.changedTouches[0].clientY-y0;x0=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)step(dx<0?1:-1);},{passive:true});
+  pick('sezen');
+})();</script>
+
+      <div class="measure cast-toggle">
+        <button class="bar" type="button" id="castBtn" aria-expanded="false" aria-controls="cast">Supporting Characters <span class="ring" aria-hidden="true"><span class="chev"></span></span></button>
+      </div>
+      <div class="open-grid measure" id="cast">
+        <div>
+          <div class="cast-block">
+            <div class="cast">
+              <article><span class="label">The Investigator</span><h4 class="name">Demir <span class=age>(55)</span></h4><p>A Turkish MIT counterterrorism officer hunting the men behind a deadly bombing on the border, Demir thinks he found his man in Abe. He chases the American spy into and out of Syria, without realizing who he truly is. Trying to do the right thing, he’ll stop at nothing to protect his country.</p></article>
+              <article><span class="label">The Refugee</span><h4 class="name">Leyla <span class=age>(22)</span></h4><p>An Alawite woman from Syria, held captive by an American arms fixer. She helped Abe escape on one condition: take her to her brother, who works on a grove across the border. In Hatay, she learns to manipulate Kaan to protect herself and family, while carrying secrets that put them all at risk.</p></article>
+              <article><span class="label">The Witness</span><h4 class="name">Musa <span class=age>(15)</span></h4><p>Leyla's younger brother, a Syrian farmer's son whose own trees burned in the war. He works the Yılmaz grove, and he's the only one who saw how Davut died. That secret gives him power over Sezen, and puts him in constant danger. When he gets his sister a job on the farm, it’s unclear whether he’s really doing her a favor.</p></article>
+              <article><span class="label">The Handler</span><h4 class="name">Marcy <span class=age>(50s)</span></h4><p>Four foot eleven, Marcy (call sign <span class="nm">Snapper</span>) runs CIA black ops from Incirlik Air Base, spying on friend and foe alike. After fishing Abe out of prison to serve as a deniable asset, she sends him into Syria for a mission Langley doesn’t want to think about. But when Abe goes dark, all her secrets are at risk.</p></article>
+              <article><span class="label">The Fixer</span><h4 class="name">Brando <span class=age>(40s)</span></h4><p>The American "philanthropist" who held Leyla. He does business with every side of Syria's war. After the chaos of Abe’s escape, he barely survives. But he knows where they’re going.</p></article>
+              <article><span class="label">The Foreign Empire</span><h4 class="name">Terrasource</h4><p>The American agribusiness offering a cure for the blight, at a price, with a legal and physical aggression the Yılmazes aren't ready for. But they have a different plan for what’s under the ground.</p></article>
+              <article><span class="label">The Rivals</span><h4 class="name">The Karahans</h4><p>The politically connected family next door, who have already done what Kaan dreams of: taken land with foreign backing and kept it by force. Secretly, they're Terrasource's Turkish partner. Their charming son is the first man who treats Sezen as the owner of her grove. He wants her land, and she knows it.</p></article>
+              <article><span class="label">The Patriarch</span><h4 class="name">Davut Yılmaz <span class=age>(70s)</span></h4><p>Seven generations of Yılmaz men have farmed this grove. Fading in body and mind, Davut has never trusted his daughter to run it, and he's still waiting for his son to come home. He dies in the pilot, but he hangs over everything.</p></article>
+              <article><span class="label">The Researcher</span><h4 class="name">Rob Green</h4><p>An American PhD candidate delivering Terrasource's cure to the Yılmaz family. He’s doing his best, and he doesn't know what Terrasource is really looking for yet.</p></article>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+
+  <section class="section" id="pilot">
+    <div class="wrap">
+      <h2 class="heading reveal">The Pilot</h2>
+      <div class="measure reveal">
+        <div class="prose"><p>Hatay Province, 2013. The Yılmaz family has tended their olive grove for seven generations. Now, a blight is killing the ancient trees. <span class="nm">Davut</span>, the aging patriarch, is lost to dementia. His son <span class="nm">Kaan</span> is lost to his finance career in Manhattan. The family's future depends on the daughter, <span class="nm">Sezen</span>.</p></div>
+        <details class="fold">
+          <summary class="bar">Full Synopsis <span class="ring" aria-hidden="true"><span class="chev"></span></span></summary>
           <div class="note-body prose">
-            <p>As an American married into a Turkish family who spends a significant portion of the year living in Istanbul, I’ve long been enamored with Turkish storytelling. Their oral tradition, which goes back millennia and spans most of Eurasia, is inherently cinematic and easily translatable across language and culture. So the surge in global popularity is no surprise. In fact, since I initially conceived of this story in the mountainous Kaz Dağları region of northwestern Anatolia, that popularity has only grown. Now, my goal is to translate it into a structure that resonates with American audiences. Put another way, my dream is to make something that anyone in my family will enjoy – whether it’s in Kadıköy or Philadelphia.</p>
-            <p>Before writing full-time, I spent a decade managing research for hedge funds and tech companies, experience that directly shapes the institutional machinery driving the story’s conflicts.</p>
-            <p class="sig">Max Coyne-Green<span>December, 2026</span></p>
+            <p>When Terrasource, an American agribusiness, offers a new cure for the blight, Sezen is eager to make a deal. Kaan, though, makes her promise not to let their father sign anything, saying they can’t trust the foreign company. But in reality, he plans to trade on the inside information about Terrasource’s secret new product.</p><p>Sick of her absent brother telling her what to do and her father refusing to acknowledge the dying trees, she forges Davut's signature and accepts help from Terrasource. Together with young Syrian laborer <span class="nm">Musa</span> and American researcher <span class="nm">Rob</span>, they begin to graft foreign branches onto the sick trees.</p><p>Across the border, a CIA asset named <span class="nm">Abe</span> crosses into Syria on a secret mission. He meets his contact, <span class="nm">Brando</span>, and Brando's young maid, <span class="nm">Leyla</span>. Under the guise of Brando's philanthropy, Abe helps escort weapons to a rebel group. Along the way, he draws attention to himself, revealing he's more clumsy soldier than trained spy – and he questions why he was sent in the first place. The rebel compound is an abandoned school, and on the classroom wall hangs the black flag of jihad. A young fighter snaps a selfie with "a real life American," and Abe shoves him into a wall. As Abe observes a truck unloading young “infidel” girls in chains, Abe is knocked out cold.</p><p>Brando gets him out alive and admits the truth: they're arming jihadists, and Abe is a burnable insurance policy in case anyone finds out. But that night, the photo of Abe has already spread across Syria. Leyla warns him that Brando is selling him to the regime’s secret police. In exchange, she demands Abe take her with him – revealing she was one of the captive girls. Abe says he can’t protect her and tries to escape on his own, but Brando catches him. But as Abe is tied up, Leyla stabs Brando and they escape.</p><p>Abe agrees to take Leyla wherever she wants to go. They head for the border to find her brother, who’s working on an olive grove in Hatay. His name is Musa.</p><p>Back in New York, Kaan's boss learns about the contract his family signed with Terrasource. He’s accused of insider trading, fired, and loses his visa. On his way back home, he calls his father and reveals that Sezen forged his signature.</p><p>Furious, Davut takes an axe into the grove and starts chopping the grafted trees. When Sezen tries to stop him, he shoves her down. But she grabs his ankle and he falls forward – cracking his head on a tree.</p><p>As Musa watches, Davut dies in Sezen’s arms. His blood seeps into the roots. And for the first time since the blight arrived, the branches seem to grow.</p>
           </div>
         </details>
       </div>
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><img src="/images/kv_divider_roots.webp" alt="" loading="lazy" width="1600" height="189"></div>
-
-  <section class="section" id="characters">
+  <section class="section" id="season">
     <div class="wrap">
-      <h2 class="heading reveal">Key Characters</h2>
-      <div class="files reveal">
-        <article class="file">
-          <span class="label">Daughter of the Land</span>
-          <h3 class="name">Sezen Yılmaz</h3>
-          <p>The one who stayed. She gave up her foreign studies when her mother died to take care of her father. But now that her father is sick, she takes care of everything. With the blight sweeping through and her brother unavailable to help, she’s the only one left to protect the trees. And she’s done waiting for permission.</p>
-        </article>
-        <article class="file">
-          <span class="label">The Son Who Left</span>
-          <h3 class="name">Kaan Yılmaz</h3>
-          <p>With a dream job at a New York hedge fund, he swore he’d never return to the family grove. But when he’s fired for insider trading, he’s forced to come home. And he’ll stay for the war.</p>
-        </article>
-        <article class="file">
-          <span class="label">The Nomad</span>
-          <h3 class="name">Abe</h3>
-          <p>After a mission takes him across the border into Syria, the mysterious American operative comes face to face with the dark heart of humanity. When he turns on his CIA handlers, he has nowhere to go. So he disguises himself as a laborer and finds work on the Yılmaz grove. While he connects with the land in a way Kaan never could, his secrets carry a burden that will put them all at risk.</p>
-        </article>
-      </div>
-
-      <div class="cast-toggle">
-        <button class="link" type="button" id="castBtn" aria-expanded="false" aria-controls="cast">Supporting Characters <span class="chev" aria-hidden="true"></span></button>
-      </div>
-      <div class="open-grid" id="cast">
-        <div>
-          <div class="cast-block">
-            <div class="cast">
-              <article><span class="label">The Refugee</span><h4 class="name">Leyla <span class="age">(22)</span></h4><p>An Alawite captive, given to Brando as a gift by the jihadists who took her town. When she learns Brando is selling Abe, she stabs him and saves Abe’s life, putting him in her debt. Abe’s promise to reunite her with her brother, Musa, is what brings them to the Yılmaz grove. And there, she’s never been in more danger. She knows what it takes to survive, and on the grove she starts gathering power, beginning with Kaan.</p></article>
-              <article><span class="label">The Witness</span><h4 class="name">Musa <span class="age">(15)</span></h4><p>Leyla’s younger brother, and a Syrian laborer on the Yılmaz grove. Musa alone knows the secret of Davut’s death, which gives him power over Sezen. And puts him at constant risk.</p></article>
-              <article><span class="label">The Patriarch</span><h4 class="name">Davut Yılmaz <span class="age">(70s)</span></h4><p>He doesn’t trust Sezen to run the grove, and wishes for his son to return. While he dies in the pilot under suspicious circumstances, he looms over the entire series.</p></article>
-              <article><span class="label">The Investigator</span><h4 class="name">MEHMET DEMİR <span class="age">(55)</span></h4><p>An MIT counterterrorism officer investigating the 2013 Reyhanlı bombing. When a strange foreigner, Abe, is spotted by Turkish drones crossing into Syria, Demir sees an escaping terrorist. And when Abe returns to the country, he’s the first one on his trail. A man trying to do the right thing, he grows more cynical with every lie he uncovers.</p></article>
-              <article><span class="label">The Handler</span><h4 class="name">Marcy</h4><p>Four foot eleven, Marcy (call sign: SNAPPER) runs covert operations from Incirlik airbase, spying on friend and foe alike. She went out on a limb to get Abe out of military prison, if only as a deniable mule to get weapons to unsavory rebels. With Abe gone rogue, her secrets are at risk. She needs to decide whether to protect her asset, or scrub him from the record.</p></article>
-              <article><span class="label">The Fixer</span><h4 class="name">Brando <span class="age">(40s)</span></h4><p>An American “philanthropist” who does business with every side of Syria’s war. The jihadists call him the Candyman. He chooses his enemies, and he’ll sell anyone, Abe included.</p></article>
-              <article><span class="label">The Foreign Empire</span><h4 class="name">Terrasource</h4><p>An American agribusiness offers a cure for the blight killing local olive trees. But they come with a price. And a level of legal and physical aggression the Yılmazes are unprepared for. They’ll work with the family’s local adversaries to get what they want, which is everything.</p></article>
-              <article><span class="label">The Researcher</span><h4 class="name">Rob Green</h4><p>The PhD candidate working for Terrasource, supplying the cure to the Yılmaz family. Doing his best, Rob gets caught between Sezen’s deceptions and Kaan’s insider trading plot.</p></article>
-              <article><span class="label">The Rivals</span><h4 class="name">The Karahan Family</h4><p>A politically connected local family that has already done what Kaan dreams of: taken land with foreign backing, and kept it by force.</p></article>
-            </div>
-          </div>
+      <h2 class="heading reveal">Season One</h2>
+      <div class="measure prose reveal">
+        <p class="intro">Season one runs from the end of summer 2013 to the olive harvest. Sezen has killed her father, and only Musa saw. Kaan comes home in disgrace, believing his phone call sent their father to his death in the grove. And Abe arrives disguised as a Syrian laborer, with Leyla at his side. Within weeks, both siblings learn who Abe really is, and each keeps it from the other.</p>
+        <div class="eps">
+<details class="ep"><summary><span class="label num">1</span><span class="name">Aşı</span><span class="en">The Graft</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>The pilot, as detailed above.</p></div></details>
+<details class="ep"><summary><span class="label num">2</span><span class="name">Misafir</span><span class="en">The Guest</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Kaan comes home to bury his father in the grove. He blames his own phone call for Davut's death, and Sezen lets him. Abe and Leyla find Musa on the grove, and Sezen needs hands for the harvest. Kaan doesn't trust the strange new laborer, but he wants Leyla to stay, so he lets Abe in, then makes his life miserable.</p></div></details>
+<details class="ep"><summary><span class="label num">3</span><span class="name">Borç</span><span class="en">The Debt</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>With the trees still dying, Terrasource returns with harsh terms: the cure on credit, with the land as collateral. Kaan negotiates the deal, and makes his own prediction come true against his family. Next door, the Karahans' son treats Sezen, not her brother, as the owner of the grove. And Musa tells Leyla what he saw the night Davut died.</p></div></details>
+<details class="ep"><summary><span class="label num">4</span><span class="name">Yara</span><span class="en">The Wound</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Marcy learns her missing asset is loose in Turkey. Flashbacks show how everyone got here: Abe pulled from a military prison, Leyla captured in a Jihadi raid on a regime neighborhood then given to Brando as a gift, Sezen coming home when their mother died while Kaan stayed away. Marcy decides Abe is worth more buried than protected, and feeds Demir's belief that he's a terrorist.</p></div></details>
+<details class="ep"><summary><span class="label num">5</span><span class="name">Yeniçeri</span><span class="en">The Janissary</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Turkish intelligence sweeps the border groves for foreign workers, and Abe, Leyla and Musa hide in the hills with Kaan. In the dark, Kaan discovers Abe is American. Instead of turning him in, he makes Abe his own. The next morning, Sezen sees Abe's scar and realizes he's the man the police are hunting. She says nothing. Now each sibling thinks they're the only one who knows.</p></div></details>
+<details class="ep"><summary><span class="label num">6</span><span class="name">Görücü</span><span class="en">The Suitor</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>The Karahan son courts Sezen and offers to hold the far rows in his family's name, safe from Terrasource. Sezen confronts Abe, and Leyla corners her: expose Abe, and Leyla tells Kaan how Davut died. From Rob's soil samples, Sezen learns what Terrasource really wants, gold, and quietly switches the labels. As she accepts the son's offer, we glimpse his family meeting with Terrasource. And Musa falls into an ancient tomb beneath the dead rows, and tells no one.</p></div></details>
+<details class="ep"><summary><span class="label num">7</span><span class="name">Tapu</span><span class="en">The Deed</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Sezen signs the far rows over to the Karahans, and Terrasource's name appears behind theirs on the deed. It looks like Davut's warning come true. Then she smiles. The rows she gave away are dead, with nothing underneath.</p></div></details>
+<details class="ep"><summary><span class="label num">8</span><span class="name">Kan Davası</span><span class="en">Blood Feud</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>The Karahans dig, find nothing, and clear the far rows in a rage. Kaan, believing Sezen has betrayed the family again, goes to settle it himself. Sezen sends Abe after him, and Abe brings Kaan home alive and the Karahan son dead. Now Kaan owes Abe his life, and the family owes the Karahans blood.</p></div></details>
+<details class="ep"><summary><span class="label num">9</span><span class="name">Teklif</span><span class="en">The Offer</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>With the Karahans, Terrasource and the state closing in, Sezen sends Kaan to Istanbul to fight in his own world, and he takes Abe with him. Out of cards at home, Sezen makes a deal with Demir: Abe, in exchange for the state's protection. Musa sees her do it.</p></div></details>
+<details class="ep"><summary><span class="label num">10</span><span class="name">Hasat</span><span class="en">The Harvest</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>The brothers come home to the harvest. Warned by Musa, Kaan and Abe hide in the tomb while Demir's men tear the grove apart above them. Underground, Abe tells Kaan the truth: he's CIA. They become brothers. The raid finds nothing, so Marcy makes sure Leyla is taken instead, deported across the border. The harvest comes in. Kaan says it was worth it. Sezen tells him Leyla is gone.</p></div></details>
+        </div>
+        <h3 class="sub later">Later Seasons</h3>
+        <div class="eps">
+<details class="ep"><summary><span class="name">Season Two</span><span class="en">What did they do?</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Kaan and Abe cross into Syria to bring Leyla home, just as ISIS rises in the north, armed in part by the CIA's own weapons. The only man who can get them through is Brando, who wants Abe and Leyla dead. Back on the grove, Sezen is alone with Musa, the boy who saw her kill their father and wrecked her deal with the state, and she doesn't know what he'll do. Leyla comes home owing Kaan everything and trusting no one, and she starts turning him against Abe, partly by telling him the truth about the night Davut died. Abe, who gave up his only leverage to become a brother, starts to feel what it costs to be owned. And Rob finally works out what his soil samples were really for, raising the question the family has been avoiding: did Terrasource cause the blight it's been selling them the cure for?</p></div></details>
+<details class="ep"><summary><span class="name">Season Three</span><span class="en">Cain and Abel</span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>The CIA program that sent Abe into Syria is exposed, and everyone who covered it up fights to survive the fallout. On the grove, the question the series has been asking from the start comes to a head: can the settled brother and the nomad live on the same land, or does one of them have to destroy the other? Kaan has become what he once hated, owning the land the way Terrasource and the Karahans do. Sezen has come to speak for the old ways. After three seasons caught between them, she has to choose what kind of family, and what kind of land, she's protecting.</p></div></details>
+<details class="ep"><summary><span class="name">The Earthquake</span><span class="en"></span><span class="chev" aria-hidden="true"></span></summary><div class="prose"><p>Hatay has been leveled by earthquakes for two thousand years, and every season reminds us the ground here doesn't stay still. The series is building toward the day it moves again, when the land breaks everyone's plans at once. That's when we learn the truth the show has kept in doubt: the trees really do grow on blood.</p></div></details>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="divider" aria-hidden="true"><img src="/images/kv_divider_roots.webp" alt="" loading="lazy" width="1600" height="189"></div>
+  <div class="band band--grove" aria-hidden="true"><img src="images/kv_band_grove.webp" alt="" loading="lazy" width="1280" height="720"></div>
 
   <section class="section" id="themes">
     <div class="wrap">
-      <h2 class="heading reveal">Themes and&nbsp;Concepts</h2>
+      <h2 class="heading reveal">The World</h2>
       <div class="measure prose reveal">
-        <p>Hatay Province is the center of the world. Literally. It’s the geographic hinge point between three continents at the end of the silk road. And it’s been continuously inhabited for thousands of years, through the birth of countless civilizations and religions.</p>
-        <p>Its olive trees, some more than a millennium old, have witnessed everything. Tending to these groves are deeply rooted families and refugees from nearby wars. But the land is stressed by drought, fire, earthquakes, mining, foreign companies, and now blight.</p>
-        <p>By 2013, the Syrian Civil War next door is an apocalyptic black hole of human misery, driving millions across the border. Meanwhile, the CIA is using the area as a staging ground for Operation Timber Sycamore, a secret effort to supply anti-Assad rebels with weapons. As reporting now shows, these rebels included Sunni extremists – including al Qaeda affiliates and fighters who would go on to join ISIS.</p>
+        <p>Hatay is the center of the world. Literally. It's the geographic hinge point between three continents at the end of the silk road. And it's been continuously inhabited for thousands of years, through the birth of countless civilizations and religions.</p><p>Its olive trees, some more than a millennium old, have witnessed everything. Tending to these groves are deeply rooted families and refugees from nearby wars. But the land is stressed by drought, fire, earthquakes, mining, foreign companies, and now blight.</p><p>By 2013, the Syrian Civil War next door is an apocalyptic black hole of human misery, driving millions across the border. Meanwhile, the CIA is using the area as a staging ground for <a class="ext" href="https://en.wikipedia.org/wiki/Timber_Sycamore" target="_blank" rel="noopener">Operation Timber Sycamore</a>, a secret effort to supply anti-Assad rebels with weapons. As reporting now shows, these rebels included Sunni extremists – including al Qaeda affiliates and fighters who would go on to join ISIS.</p>
+        <p>The story plays out on three levels.</p>
+        <p><b class="em">In the sky</b> are the powers that move from far away: the CIA, Terrasource, the Turkish state, money and law. This is where Kaan fights.</p>
+        <p><b class="em">On the ground</b> are the grove, the trees and the people who work them. This is where Abe fights.</p>
+        <p>And <b class="em">underground</b> are the roots, the blood, and the old laws of the land that no one can see but everyone answers to.</p>
+        <p>Sezen is the only one who has to read all three.</p>
+        <p>From this fertile ground, our story grows...</p>
       </div>
-      <div class="pair reveal">
-        <div class="theme">
-          <h3 class="sub">Cain and Abel</h3>
-          <div class="prose">
-            <p>At its core, Kan Vatan is a Cain and Abel story. The farmer who abandoned his land. The nomad who killed a man. And the question of whose blood the soil accepts.</p>
-            <p>The farmer and the shepherd. The landed and the nomad. The dog and the wolf. This is a cosmic battle as old as civilization, represented biblically as Cain and Abel (and in our story as Kaan and Abe). Between them sits society, represented as Sezen, who needs – and fears – them both.</p>
-            <p>This cycle has defined much of human history. Settled societies grow comfortable and impotent. Rapacious nomads use new technologies to conquer. But within a generation, the conquerors settle and expose themselves to the next wave of nomads. The Turks, in their thousand year journey across Eurasia to Anatolia, have been emblematic of this cycle.</p>
-          </div>
-        </div>
-        <div>
-          <div class="theme">
-            <h3 class="sub">SÜLEYMAN AND İBRAHİM</h3>
-            <div class="prose">
-              <p>Kaan and Abe also echo a story every Turkish viewer knows. Süleyman the Magnificent took İbrahim, a slave from the West, made him his closest friend and his grand vizier, and loved him like a brother. Hürrem, an outsider who rose to become the sultan’s most trusted adviser, is traditionally blamed for turning Süleyman against him. On the grove, Kaan makes Abe his own. And Leyla learns fast how power works.</p>
-            </div>
-          </div>
-          <div class="theme">
-            <h3 class="sub">Blood at the Roots</h3>
-            <div class="prose">
-              <p>The olive trees here can live thousands of years. Their roots connect underground across vast distances. And they can literally fuse with foreign wood through grafting — ancient and new growth becoming one organism. The foreign company’s grafts can save the trees and bring new life. But they also pose a threat.</p>
-              <p>As societies oscillate back and forth, the great truths of history are revealed: there is always a trade off. There is always a cost. And every generation rebels against their parents. Life demands death. The blood in the roots is how the trees can grow.</p>
-            </div>
-          </div>
-        </div>
+      <h2 class="heading reveal h-themes">Themes</h2>
+      <div class="measure prose reveal themes-body"><h3 class="th-h">Cain and Abel</h3><p>The farmer and the shepherd. The landed and the nomad. The dog and the wolf. This is a cosmic battle as old as civilization, represented biblically as Cain and Abel, and in our story as Kaan and Abe. Between them sits society, represented as Sezen, who needs – and fears – them both. Each brings their own value and their own dangers. The rootless hunger of the nomad allows for expansion afar, while sowing chaos at home. The farmer's settled nature ensures stability, but complacency breeds decay and risk.</p><p>In Genesis, God favors Abel's offering without explanation. Here, the favor comes from the land. Kaan brings Cain's offering: deals, foreign technology, a grove remade. Abe brings Abel's: labor, violence, blood. The land favors blood, and the son who holds the birthright watches it prefer the stranger. Sezen reads which way the land is leaning and decides whom to back, and she wants its favor for herself.</p><p>This cycle has defined much of human history. Settled societies grow comfortable and impotent. Rapacious nomads use new technologies to conquer. But within a generation, the conquerors settle and expose themselves to the next wave of nomads. The Turks, in their thousand year journey across Eurasia to Anatolia, have been emblematic of this cycle. Their advanced techniques in horse riding and composite bow weapons overmatched nearly every settled society on their march out of the steppe. But as soon as they settled themselves, a new threat was born.</p><p>Steinbeck retold the same story in East of Eden: brothers on farmland, competing for a father's blessing. And Genesis has a third son, Seth, born after the murder, through whom the line continues. In Kan Vatan, that's Musa: the quiet boy who never trades, and perhaps the grove's true heir.</p><p>If this series asks one question it is: can the farmer and nomad share the land?</p><h3 class="th-h">Blood at the Roots</h3><p>The olive trees here can live thousands of years. Their roots connect underground across vast distances. And they can literally fuse with foreign wood through grafting – ancient and new growth becoming one organism. Beyond Kaan and Abe themselves, this is represented by the foreign company bringing scientific wonders in the form of their grafting technology. These can save the trees and bring new life. But they also pose a threat. As societies oscillate back and forth, the great truths of history are revealed: there is always a trade off. There is always a cost. And every generation rebels against their parents. Life demands death. The blood in the roots is how the trees can grow. And it's real. But the show keeps it deniable: Rob's science says the grafts are working, and the people of the land say it's the blood.</p></div>
+      <div class="measure reveal">
+        <details class="fold">
+          <summary class="bar">Archetypes &amp; Influences <span class="ring" aria-hidden="true"><span class="chev"></span></span></summary>
+          <div class="note-body prose"><h3 class="th-h">Süleyman and İbrahim</h3><p>Kaan and Abe also echo a story every Turkish viewer knows. Süleyman the Magnificent took İbrahim, a slave from the West, made him his closest friend and his grand vizier, and loved him like a brother. Hürrem, an outsider who rose to become the sultan's most trusted adviser, is traditionally blamed for turning Süleyman against him. On the grove, Kaan makes Abe his own. And Leyla learns fast how power works.</p><h3 class="th-h"><em>The Brothers Karamazov</em></h3><p>A father dies, and each of his children carries part of the guilt. Davut dies at Sezen's hand, but it was Kaan's phone call that sent him into the grove. Who is responsible hangs over the family for seasons.</p><h3 class="th-h"><em>Sicario</em></h3><p>The border as moral wilderness: an American war fought in secret in someone else's country, where the good guys arm the bad ones and the man who sees it clearly pays the price. That's Abe's Syria.</p><h3 class="th-h"><em>No Country for Old Men</em></h3><p>A neo-western about a man who takes something he shouldn't and is hunted across open country for it, while an aging lawman tries to make sense of the violence. Abe carries the CIA's secret the way Llewelyn carries the money, and Demir is the one trying to understand what's coming over the border.</p><h3 class="th-h">Nuri Bilge Ceylan</h3><p>The Turkish director of Once Upon a Time in Anatolia and Winter Sleep. His films let the Anatolian landscape and long silences do the work, and his characters are never simply good or bad. That's the register of the grove: patient, rooted, and morally unresolved.</p></div>
+        </details>
       </div>
     </div>
   </section>
 
   <section class="close-sec">
     <div class="wrap">
-      <div class="divider" aria-hidden="true"><img src="/images/kv_divider_roots.webp" alt="" loading="lazy" width="1600" height="189"></div>
+      <div class="end-roots" aria-hidden="true"><img src="images/kv_end_roots.webp" alt="" width="1600" height="651" loading="lazy" decoding="async"></div>
+      <h2 class="heading">A Note from the Writer</h2>
+      <div class="measure writer-note prose">
+        <p>As an American married into a Turkish family who spends a significant portion of the year living in Istanbul, I’ve long been enamored with Turkish storytelling. Their oral tradition, which goes back millennia and spans most of Eurasia, is inherently cinematic and easily translatable across language and culture. So the surge in global popularity is no surprise. In fact, since I initially conceived of this story in the mountainous Kaz Dağları region of northwestern Anatolia, that popularity has only grown. Now, my goal is to translate it into a structure that resonates with American audiences. Put another way, my dream is to make something that anyone in my family will enjoy – whether it's in Kadıköy or Philadelphia.</p>
+        <p class="sig">Max Coyne-Green<span>December, 2026</span></p>
+      </div>
       <div class="quiet">
         <a class="go" href="mailto:mcoynegreen@gmail.com?subject=Pilot%20request%20%E2%80%94%20Kan%20Vatan">Request the Pilot</a>
-        <a class="link" href="/turkiye">More Turkish Concepts</a>
+        <div class="quiet-links">
+          <a class="link" href="/Kan_Vatan_Series_Bible.pdf" download>Download Series Bible</a>
+          <a class="link" href="/turkiye">More Turkish Concepts</a>
+        </div>
       </div>
     </div>
   </section>
@@ -409,8 +733,9 @@
 
     // Current section in the index
     const links = [...index.querySelectorAll('a')];
-    const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => l.classList.toggle('cur', l.dataset.sec === e.target.id)); }), {rootMargin:'-45% 0px -50% 0px'});
-    ['story','why','characters','themes'].forEach(id => secIO.observe(document.getElementById(id)));
+    const secIO = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(l => { const on = l.dataset.sec === e.target.id; l.classList.toggle('cur', on); if (on && index.scrollWidth > index.clientWidth) index.scrollTo({left: l.offsetLeft - (index.clientWidth - l.offsetWidth) / 2, behavior: still ? 'auto' : 'smooth'}); }); }), {rootMargin:'-45% 0px -50% 0px'});
+    const edge = () => { index.classList.toggle('at-end', index.scrollLeft + index.clientWidth >= index.scrollWidth - 4); index.classList.toggle('not-start', index.scrollLeft > 4); }; index.addEventListener('scroll', edge, {passive:true}); edge();
+    ['story','why','characters','pilot','season','themes'].forEach(id => secIO.observe(document.getElementById(id)));
 
     // Expanders
     function expander(btnId, panelId, scroll){

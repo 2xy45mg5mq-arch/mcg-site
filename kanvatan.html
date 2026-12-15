@@ -447,6 +447,28 @@
     .whyq-js .whyq-ans.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .55s ease}
     .whyq-js .whyq-ans.done>div{overflow:visible}
     @media print{.whyq-ans{grid-template-rows:1fr!important;visibility:visible!important}.whyq-bar .ring{display:none}}
+
+    /* Dec 15 iPhone fixes (kv-mobile-fix-1) */
+    html,body{touch-action:manipulation}
+    button,summary,a{-webkit-tap-highlight-color:transparent}
+    @media (hover:none),(max-width:860px){
+      /* the fixed vignette and grain read as a shaded overlay while scrolling in iPhone Safari: grain moves onto the page itself */
+      body::after,body::before{display:none}
+      body{background-color:var(--paper);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .42 0 0 0 0 .36 0 0 0 0 .27 0 0 0 .15 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+    }
+    @media (hover:none){
+      /* no hover states left stuck after a tap */
+      .bar:hover .ring,.whyq-btn:hover .ring{border-color:rgba(22,19,14,.5);background:none}
+      .js .fn-p[aria-selected="false"]:hover .fn-face{opacity:.6}
+      .fn-p:not([aria-selected="true"]):hover .fn-name{border-bottom-color:rgba(22,19,14,.4)}
+      .go:hover{background:var(--ink)}
+      .link:hover{border-bottom-color:rgba(22,19,14,.45)}
+      a.ext:hover{color:inherit}
+      .index a:not(.cur):hover{color:var(--dim)}
+      .eplink:hover .name{text-decoration:none}
+    }
+    body.kv-lock{position:fixed;left:0;right:0;width:100%;overflow:hidden}
+    .overlay.kv-own-x .x{display:none}
 </style>
 </head>
 <body>
@@ -788,5 +810,41 @@
   }
   </script>
 
+<script>/* kv-mobile-fix-1: iPhone fixes for the story overlay */
+(function(){
+  var ov = document.getElementById('overlay'), b = document.body, de = document.documentElement;
+  if (!ov) return;
+  // iPhone Safari ignores overflow:hidden on <body>, so the page scrolled behind the open story. Pin it instead.
+  var y = 0, pinned = false;
+  new MutationObserver(function(){
+    var on = b.classList.contains('locked');
+    if (on && !pinned){ y = window.scrollY; b.style.top = (-y) + 'px'; b.classList.add('kv-lock'); pinned = true; }
+    else if (!on && pinned){
+      b.classList.remove('kv-lock'); b.style.top = ''; pinned = false;
+      var sb = de.style.scrollBehavior; de.style.scrollBehavior = 'auto'; window.scrollTo(0, y); de.style.scrollBehavior = sb;
+    }
+  }).observe(b, {attributes: true, attributeFilter: ['class']});
+  // On phones the story has its own close button in the same corner; hide ours there so two buttons don't stack.
+  new MutationObserver(function(ms){
+    ms.forEach(function(m){
+      m.addedNodes.forEach(function(n){
+        if (n.tagName !== 'IFRAME') return;
+        n.addEventListener('load', function(){
+          ov.classList.remove('kv-own-x');
+          var d;
+          try { if (!/\/m\.html$/.test(n.contentWindow.location.pathname)) return; d = n.contentDocument; } catch(e){ return; }
+          var ex = d.getElementById('exit'), cv = d.getElementById('cover');
+          if (!ex) return;
+          // the story's own button is hidden under its start screen, so keep ours until the story starts
+          var sync = function(){ ov.classList.toggle('kv-own-x', !cv || cv.classList.contains('off')); };
+          sync();
+          if (cv) new MutationObserver(sync).observe(cv, {attributes: true, attributeFilter: ['class']});
+        });
+      });
+      if (m.removedNodes.length) ov.classList.remove('kv-own-x');
+    });
+  }).observe(ov, {childList: true});
+})();
+</script>
 </body>
 </html>
